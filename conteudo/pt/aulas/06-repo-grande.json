@@ -198,7 +198,7 @@
         {
           "rot": "Terminal · gerar o inventário",
           "icone": "terminal",
-          "conteudo": "cd ~/formacao-competencia-contexto-kit && git checkout -q aula6\npython3 ferramentas/inventario.py loja > loja/INVENTARIO.md\nhead -20 loja/INVENTARIO.md"
+          "conteudo": "cd ~/formacao-competencia-contexto-kit && git checkout -q aula6\npython3 ferramentas/inventario.py loja > loja/INVENTARIO.md\ncat loja/INVENTARIO.md"
         }
       ],
       "saida": {
@@ -206,7 +206,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre># Inventário · loja\n\n## Pastas\n\n- `./` · 3 arquivo(s) · 24 linhas\n- `api/` · 3 arquivo(s) · 17 linhas\n- `app/` · 4 arquivo(s) · 49 linhas\n- `docs/` · 1 arquivo(s) · 5 linhas\n- `tests/` · 3 arquivo(s) · 43 linhas\n\n## Funções por arquivo\n\n- `api/rotas.py`: `post_pedido`\n- `app/estoque.py`: `disponivel`, `reservar`, `devolver`\n- `app/frete.py`: `calcular`\n- `app/pedidos.py`: `fechar`\n\n## Instruções para o agente\n\n- `CLAUDE.md` · 19 linhas</pre>"
+            "html": "<pre># Inventário · loja\n\n## Pastas\n\n- `./` · 2 arquivo(s) · 24 linhas\n- `api/` · 3 arquivo(s) · 17 linhas\n- `app/` · 4 arquivo(s) · 49 linhas\n- `docs/` · 1 arquivo(s) · 5 linhas\n- `tests/` · 3 arquivo(s) · 43 linhas\n\n## Funções por arquivo\n\n- `api/rotas.py`: `post_pedido`\n- `app/estoque.py`: `disponivel`, `reservar`, `devolver`\n- `app/frete.py`: `calcular`\n- `app/pedidos.py`: `fechar`\n\n## Instruções para o agente\n\n- `CLAUDE.md` · 19 linhas\n- `api/CLAUDE.md` · 4 linhas\n- `.claude/rules/api.md` · 12 linhas\n- `.claude/rules/docs.md` · 10 linhas\n- `.claude/rules/estoque.md` · 10 linhas\n- `.claude/rules/frete.md` · 9 linhas\n- `.claude/rules/testes.md` · 10 linhas\n\n## Testes\n\n- `tests/test_frete.py` · 4 teste(s)\n- `tests/test_pedidos.py` · 4 teste(s)\n- total: 8 teste(s)\n\n## Para preencher com os subagentes\n\n- O que cada pasta faz, em uma frase.\n- Código morto ou duplicado.\n- Bugs conhecidos e testes que falham.\n- Lista curta: os arquivos que você mais vai editar.</pre>"
           }
         ]
       }
@@ -314,11 +314,11 @@
           "p": "Onde fica o inventário do projeto?",
           "opcoes": [
             "No CLAUDE.md da raiz, para entrar em toda sessão e nunca ser esquecido",
-            "Num arquivo à parte, citado com @ quando precisa",
             "Numa rule sem paths",
+            "Num arquivo à parte, citado com @ quando precisa",
             "Na memória automática"
           ],
-          "certa": 1,
+          "certa": 2,
           "explica": "Inventário é cola de consulta. Na raiz ou numa rule sem paths, ele entraria em toda sessão.",
           "ref": "fluxo"
         },
@@ -350,11 +350,11 @@
           "p": "Você não sabe em que arquivo mexer. O próximo passo é:",
           "opcoes": [
             "pedir a mudança mesmo assim e deixar o Claude procurar pelo projeto",
-            "colar o projeto inteiro na conversa",
             "perguntar com o @INVENTARIO.md citado, sem explorar o resto",
+            "colar o projeto inteiro na conversa",
             "criar um CLAUDE.md maior"
           ],
-          "certa": 2,
+          "certa": 1,
           "explica": "Primeiro onde, depois o quê. O inventário responde sem que o Claude leia o projeto inteiro.",
           "ref": "fluxo"
         }

@@ -57,8 +57,8 @@
           "titulo": "Corta",
           "sub": "apaga",
           "icone": "x",
-          "col": 3,
-          "lin": 1,
+          "col": 1,
+          "lin": 2,
           "detalhe": "Apague. Se for segredo, apague e tranque o arquivo de onde veio (aula 3)."
         },
         {
@@ -66,8 +66,8 @@
           "titulo": "Toda sessão?",
           "sub": "vale sempre",
           "icone": "relogio",
-          "col": 2,
-          "lin": 2,
+          "col": 3,
+          "lin": 1,
           "detalhe": "A linha vale para qualquer tarefa, ou só quando se mexe numa parte (API, testes, docs)?"
         },
         {
@@ -75,7 +75,7 @@
           "titulo": "Fica",
           "sub": "na raiz",
           "icone": "check",
-          "col": 1,
+          "col": 3,
           "lin": 2,
           "detalhe": "Fica no CLAUDE.md da raiz, curta e concreta: \"rode python3 -m unittest\", não \"teste o que fez\"."
         },
@@ -84,7 +84,7 @@
           "titulo": "Muda",
           "sub": "de lugar",
           "icone": "pasta",
-          "col": 3,
+          "col": 2,
           "lin": 2,
           "detalhe": "Vai para uma rule com <code>paths</code> ou um CLAUDE.md de pasta. Na raiz fica só o ponteiro."
         },
@@ -124,6 +124,10 @@
           "rot": "parte"
         },
         {
+          "de": "corta",
+          "para": "proxima"
+        },
+        {
           "de": "fica",
           "para": "proxima"
         },
@@ -134,7 +138,6 @@
         {
           "de": "proxima",
           "para": "linha",
-          "rot": "de novo",
           "volta": "esq"
         }
       ],
@@ -294,7 +297,7 @@
           "titulo": "E1 · A loja antes e depois",
           "min": "5 min",
           "texto": "Rode os blocos <b>os suspeitos</b> e <b>conferir e medir de novo</b>.",
-          "pronto": "a primeira saída termina com <code>Corrija antes de seguir.</code> e a segunda com <code>total sempre: ≈222 tokens</code>."
+          "pronto": "a primeira saída termina com <code>Corrija antes de seguir.</code> e a segunda mostra <code>total sempre: ≈222 tokens</code>."
         },
         {
           "id": "e2",
@@ -345,11 +348,11 @@
           "p": "Por que tirar \"use reservar_v1 para reservas antigas (descontinuada)\"?",
           "opcoes": [
             "Porque é longa demais e ocupa várias linhas do arquivo da raiz",
-            "Porque citar a função velha faz o Claude usá-la",
             "Porque o Claude não lê listas",
-            "Porque fica melhor em inglês"
+            "Porque fica melhor em inglês",
+            "Porque citar a função velha faz o Claude usá-la"
           ],
-          "certa": 1,
+          "certa": 3,
           "explica": "Instrução sobre algo velho põe o nome velho na janela, e o Claude tende a usar o que vê. Se a função saiu, a linha sai junto.",
           "ref": "passos"
         },
@@ -357,11 +360,11 @@
           "p": "Qual é a meta de tamanho de um CLAUDE.md neste curso?",
           "opcoes": [
             "16 linhas, sem exceção",
+            "Abaixo de 200 linhas, e cada linha passa no teste",
             "50 linhas de instrução",
-            "Quanto menor melhor, mesmo que isso corte uma regra que o Claude usava",
-            "Abaixo de 200 linhas, e cada linha passa no teste"
+            "Quanto menor melhor, mesmo que isso corte uma regra que o Claude usava"
           ],
-          "certa": 3,
+          "certa": 1,
           "explica": "200 é a meta da documentação; abaixo dela, quem decide é o teste da linha. Número pequeno fixo faz cortar regra que o Claude precisava.",
           "ref": "passos"
         }

@@ -76,8 +76,8 @@
           "titulo": "De pasta",
           "sub": "api/CLAUDE.md",
           "icone": "arquivo",
-          "col": 3,
-          "lin": 2,
+          "col": 2,
+          "lin": 3,
           "detalhe": "O CLAUDE.md da pasta entra uma vez, quando o Claude mexe em algo nela."
         },
         {
@@ -94,9 +94,18 @@
           "titulo": "Janela",
           "sub": "só o que serve",
           "icone": "camadas",
-          "col": 2,
-          "lin": 3,
+          "col": 3,
+          "lin": 2,
           "detalhe": "Na janela: a raiz, mais só as regras desta parte do projeto."
+        },
+        {
+          "id": "fora",
+          "titulo": "Fora",
+          "sub": "não entra",
+          "icone": "x",
+          "col": 1,
+          "lin": 3,
+          "detalhe": "Com o deny, o Read do .env é negado e o conteúdo não chega à janela."
         }
       ],
       "ligacoes": [
@@ -126,8 +135,7 @@
         },
         {
           "de": "rule",
-          "para": "janela",
-          "volta": "dir"
+          "para": "janela"
         },
         {
           "de": "local",
@@ -135,7 +143,7 @@
         },
         {
           "de": "env",
-          "para": "janela",
+          "para": "fora",
           "rot": "negado"
         }
       ],
@@ -182,11 +190,12 @@
           "acende": [
             "abre",
             "env",
-            "janela"
+            "janela",
+            "fora"
           ],
           "ligar": [
             "abre>env",
-            "env>janela"
+            "env>fora"
           ],
           "titulo": "O segredo fica trancado.",
           "texto": "Pedir para ler o <code>.env</code> esbarra na regra de deny. É uma trava, não um pedido."
@@ -303,11 +312,11 @@
           "p": "Qual é o nome do campo que limita uma rule a certos arquivos?",
           "opcoes": [
             "<code>globs</code>, com a lista de padrões entre colchetes",
-            "<code>paths</code>",
             "<code>files</code>",
-            "<code>match</code>"
+            "<code>match</code>",
+            "<code>paths</code>"
           ],
-          "certa": 1,
+          "certa": 3,
           "explica": "É <code>paths</code>, e é o único campo que o Claude Code lê numa rule. Os outros são ignorados sem erro, e a rule passaria a entrar sempre.",
           "ref": "passos"
         },
@@ -315,35 +324,35 @@
           "p": "Você quer uma regra para todo arquivo <code>.test.ts</code>, espalhado em várias pastas. O melhor lugar é:",
           "opcoes": [
             "um CLAUDE.md em cada pasta que tem teste",
-            "o CLAUDE.md da raiz",
             "uma rule com paths <code>**/*.test.ts</code>",
+            "o CLAUDE.md da raiz",
             "um @import na raiz"
           ],
-          "certa": 2,
+          "certa": 1,
           "explica": "Padrão que atravessa pastas pede rule com paths. CLAUDE.md de pasta repetiria a regra; raiz e @import entram sempre.",
           "ref": "passos"
         },
         {
           "p": "Escrever \"nunca leia o .env\" no CLAUDE.md…",
           "opcoes": [
-            "é um pedido: o modelo pode não seguir; a trava é o deny",
             "tranca o arquivo para qualquer comando",
             "basta, desde que a frase venha no topo",
+            "é um pedido: o modelo pode não seguir; a trava é o deny",
             "faz o Claude Code apagar o arquivo"
           ],
-          "certa": 0,
+          "certa": 2,
           "explica": "CLAUDE.md é contexto, não configuração obrigatória. Quem nega de verdade é a regra em permissions.deny.",
           "ref": "passos"
         },
         {
           "p": "Com <code>Read(./.env)</code> no deny, o que ainda passa?",
           "opcoes": [
+            "Um script que abre o .env por conta própria",
             "A ferramenta Read no .env",
             "Um <code>cat .env</code>",
-            "A busca por arquivos, que ainda encontraria o .env na pasta do projeto",
-            "Um script que abre o .env por conta própria"
+            "A busca por arquivos, que ainda encontraria o .env na pasta do projeto"
           ],
-          "certa": 3,
+          "certa": 0,
           "explica": "O deny cobre a ferramenta Read, comandos como cat e as buscas. Script que abre o arquivo sozinho não passa por essa regra: para isso existe o sandbox.",
           "ref": "passos"
         }

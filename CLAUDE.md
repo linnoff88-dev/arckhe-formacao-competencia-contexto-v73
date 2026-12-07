@@ -1,7 +1,7 @@
 # CLAUDE.md — formacao-competencia-contexto-v73
 
 Curso no formato INEMA Learning v7.3 (skill `formato-curso-v73`). Conteúdo em `conteudo/<lang>/`; nunca editar o HTML gerado à mão: editar o JSON e rodar `python3 gerar.py && python3 validar.py --links`. Conferir telas com `node ~/.claude/skills/formato-curso-v73/scripts/conferir-tela.cjs .` (HTTP local, 1366 e 390 px).
-Autor dos commits: `inematds <inematds@gmail.com>`. Publicação = commit + push (GitHub Pages, raiz da main).
+Autor dos commits: `inematds <inematds@gmail.com>`. Publicação = commit + push (GitHub Pages, raiz da main). **Neste curso (Formação Competência, BRIEF-CURSO.md): NÃO publicar** — sem remote, sem push, sem Pages, sem portal, sem Telegram, até o Nei aprovar; só commits locais.
 
 ## Self-learning
 

@@ -152,9 +152,8 @@
         },
         {
           "de": "segue",
-          "para": "pedido",
-          "rot": "de novo",
-          "volta": "dir"
+          "para": "le",
+          "rot": "de novo"
         }
       ],
       "passos": [
@@ -203,7 +202,7 @@
           "ligar": [
             "compacta>segue",
             "cheia>segue",
-            "segue>pedido"
+            "segue>le"
           ],
           "titulo": "E o ciclo recomeça.",
           "texto": "Cada volta deixa sobra. Por isso as aulas seguintes cortam do que entra sempre e tiram da janela o que pode ficar fora."
@@ -342,10 +341,10 @@
           "opcoes": [
             "a sessão abre",
             "você digita o nome dela",
-            "o Claude mexe num arquivo que casa com o padrão",
-            "a janela fica cheia e o Claude Code compacta a conversa sozinho"
+            "a janela fica cheia e o Claude Code compacta a conversa sozinho",
+            "o Claude mexe num arquivo que casa com o padrão"
           ],
-          "certa": 2,
+          "certa": 3,
           "explica": "Rule com paths é sob demanda: só entra quando o Claude lê ou edita um arquivo que casa. Sem paths, ela entraria sempre.",
           "ref": "fluxo"
         },
@@ -366,10 +365,10 @@
           "opcoes": [
             "Sim, o código dele entra inteiro na janela",
             "Não, nunca, em nenhum caso",
-            "Só quando você chama pelo nome",
-            "Rodar não gasta; o que ele devolve como contexto entra na janela"
+            "Rodar não gasta; o que ele devolve como contexto entra na janela",
+            "Só quando você chama pelo nome"
           ],
-          "certa": 3,
+          "certa": 2,
           "explica": "O hook roda fora do modelo. Mas se ele devolve texto como contexto (a aula 7 faz isso), esse texto entra. O erro comum é achar que hook é sempre \"de graça\".",
           "ref": "passos"
         }

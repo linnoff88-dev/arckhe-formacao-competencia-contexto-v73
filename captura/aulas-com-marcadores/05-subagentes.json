@@ -58,7 +58,7 @@
           "sub": "na janela",
           "icone": "camadas",
           "col": 3,
-          "lin": 1,
+          "lin": 2,
           "detalhe": "Tarefa curta e central: faça na sessão principal."
         },
         {
@@ -72,12 +72,12 @@
         },
         {
           "id": "resumo",
-          "titulo": "Resumo",
-          "sub": "volta",
+          "titulo": "Resultado",
+          "sub": "na sua janela",
           "icone": "fila",
-          "col": 3,
-          "lin": 2,
-          "detalhe": "Só o resumo volta para a sua janela. A leitura pesada fica lá."
+          "col": 2,
+          "lin": 3,
+          "detalhe": "Do subagente volta só o resumo; a leitura pesada fica na janela dele. Feito aqui, o resultado já está na sua."
         },
         {
           "id": "revisa",
@@ -87,6 +87,15 @@
           "col": 1,
           "lin": 2,
           "detalhe": "Depois de escrever, um revisor que não viu a escrita confere. Se achar problema, volta para a tarefa."
+        },
+        {
+          "id": "fim",
+          "titulo": "Segue",
+          "sub": "commit",
+          "icone": "check",
+          "col": 1,
+          "lin": 3,
+          "detalhe": "Revisão sem problema: siga para o commit."
         }
       ],
       "ligacoes": [
@@ -106,7 +115,8 @@
         },
         {
           "de": "sub",
-          "para": "resumo"
+          "para": "resumo",
+          "rot": "resumo"
         },
         {
           "de": "aqui",
@@ -115,13 +125,17 @@
         },
         {
           "de": "resumo",
-          "para": "revisa",
-          "volta": "baixo"
+          "para": "revisa"
         },
         {
           "de": "revisa",
           "para": "tarefa",
           "rot": "achou"
+        },
+        {
+          "de": "revisa",
+          "para": "fim",
+          "rot": "ok"
         }
       ],
       "passos": [
@@ -155,11 +169,13 @@
           "acende": [
             "resumo",
             "revisa",
-            "tarefa"
+            "tarefa",
+            "fim"
           ],
           "ligar": [
             "resumo>revisa",
-            "revisa>tarefa"
+            "revisa>tarefa",
+            "revisa>fim"
           ],
           "titulo": "Escreveu: outro revisa.",
           "texto": "O revisor de janela limpa não carrega o raciocínio de quem escreveu. Se achar problema, volta para a tarefa."
@@ -190,7 +206,7 @@
           "titulo": "Em paralelo",
           "sub": "um por raia",
           "texto": [
-            "Um subagente por área ou por arquivo de teste, ao mesmo tempo. Se aparecer leitura de arquivo na sua janela, o trabalho não foi delegado: peça de novo, \"só subagentes\"."
+            "Um subagente por área ou por arquivo de teste, ao mesmo tempo. Se a própria sessão começar a abrir os arquivos em vez de chamar subagentes, peça de novo: \"só subagentes\"."
           ]
         },
         {
@@ -269,7 +285,7 @@
           "titulo": "E2 · Revisão de janela limpa",
           "min": "10 min",
           "texto": "Na tag aula5, abra o Claude Code em <code>loja/</code> e cole o prompt da revisão.",
-          "pronto": "o resumo volta com achados no formato <code>arquivo:linha</code>, e a sua janela não mostra a leitura do arquivo."
+          "pronto": "a conversa mostra a chamada do subagente e o resumo volta com achados no formato <code>arquivo:linha</code>."
         },
         {
           "id": "e3",
@@ -300,24 +316,24 @@
         {
           "p": "Você pediu ao Explore para conferir as regras do CLAUDE.md, e ele as ignorou. Provável motivo:",
           "opcoes": [
+            "O Explore começa sem o seu CLAUDE.md",
             "O Explore não lê arquivos .md",
             "Faltou o campo paths no CLAUDE.md da raiz do projeto inteiro",
-            "O Explore começa sem o seu CLAUDE.md",
             "O Explore só roda em projeto grande"
           ],
-          "certa": 2,
+          "certa": 0,
           "explica": "Explore e Plan começam sem os seus CLAUDE.md, para ficarem rápidos. Ponha na mensagem o que ele precisa saber, ou use um subagente seu, que carrega o CLAUDE.md.",
           "ref": "passos"
         },
         {
           "p": "Delegar a subagentes reduz o uso do seu plano?",
           "opcoes": [
-            "Não necessariamente: eles também consomem o plano; o que economizam é a sua janela",
             "Sim, subagente é de graça",
             "Sim, porque rodam sempre num modelo menor",
-            "Não, e ainda enchem a sua janela"
+            "Não, e ainda enchem a sua janela",
+            "Não necessariamente: eles também consomem o plano; o que economizam é a sua janela"
           ],
-          "certa": 0,
+          "certa": 3,
           "explica": "Cada subagente faz as próprias chamadas, que contam no mesmo limite. O ganho é a janela principal limpa.",
           "ref": "fluxo"
         },
@@ -326,10 +342,10 @@
           "opcoes": [
             "Porque o Claude não sabe contar",
             "Porque a lista é exigida pelo unittest",
-            "Porque subagente não roda testes",
-            "Para não aceitar um \"todos passaram\" sem prova"
+            "Para não aceitar um \"todos passaram\" sem prova",
+            "Porque subagente não roda testes"
           ],
-          "certa": 3,
+          "certa": 2,
           "explica": "Quem fez tende a se aprovar. A lista prova o que rodou e mostra se algum teste ficou de fora.",
           "ref": "passos"
         }

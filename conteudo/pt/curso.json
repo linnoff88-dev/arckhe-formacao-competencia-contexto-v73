@@ -181,12 +181,6 @@
         "rot": "hook"
       },
       {
-        "de": "janela",
-        "para": "subagentes",
-        "rot": "manda",
-        "volta": "cima"
-      },
-      {
         "de": "subagentes",
         "para": "janela",
         "rot": "resumo"

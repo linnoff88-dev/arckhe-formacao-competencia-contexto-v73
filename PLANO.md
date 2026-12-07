@@ -34,10 +34,12 @@ Fontes: code.claude.com/docs/en/ memory, hooks, sub-agents, agent-teams, context
 | `/context` mostra a janela por categoria e quais CLAUDE.md/memórias entraram | aula 1 | confirmado (context-window) |
 | Sessões em `~/.claude/projects/<projeto>/<id>.jsonl`, caminho com não alfanuméricos trocados por `-`; formato interno; 30 dias (`cleanupPeriodDays`) | aula 4 | confirmado (sessions) |
 | `/resume` mostra o repositório atual; `Ctrl+A` todos os projetos; `claude --resume <nome>`; `/rename`; `claude -n` | aula 4 | confirmado (sessions, `claude --help`) |
-| `/compact` aceita instrução do que manter | aula 4 | confirmado (busca na documentação; commands cita `/compact` para resumir) |
+| `/compact` aceita instrução do que manter | aula 4 | confirmado (hooks: a entrada do PreCompact traz `custom_instructions`, o texto passado ao `/compact`) |
 | SessionStart: matchers startup/resume/clear/compact/fork; `hookSpecificOutput.additionalContext` | aula 7, kit | confirmado (hooks) |
 | PreCompact: saída do hook vira instrução para o resumo | aula 7, kit | confirmado (hooks) |
 | Hook roda fora do modelo, mas o que devolve como contexto entra na janela | aula 1 | confirmado (hooks: stdout/additionalContext entram no contexto). A fonte dizia "zero token": **corrigido** |
+| Da skill, só nome e descrição entram desde o início; o corpo entra quando ela é usada | aula 1 | confirmado (skills: listagem de nomes e descrições; "skill content lifecycle") |
+| Hooks e `.claude/settings.json` carregam da pasta onde a sessão abre, sem subir para as pastas de cima; `.claude/agents/` é procurado subindo até a raiz do repositório; `CLAUDE_PROJECT_DIR` = pasta onde a sessão começou | aulas 3, 5, 7 (por isso as práticas abrem o Claude Code em `loja/`) | confirmado (permissions, sub-agents, hooks) |
 | Built-ins Explore/Plan/general-purpose; Explore sem Edit/Write; Explore e Plan começam sem o CLAUDE.md | aula 5 | confirmado (sub-agents). "Explore roda em Haiku" da fonte: **falso hoje**, fora do curso |
 | Subagente: janela própria, devolve só o resumo, consome o mesmo limite de uso | aula 5 | confirmado (sub-agents) |
 | Frontmatter do subagente: `name` e `description` obrigatórios; `tools` opcional (herda tudo); `model` sonnet/opus/haiku/fable/inherit/id | aula 5, kit | confirmado (sub-agents) |
@@ -67,5 +69,5 @@ Nenhuma ferramenta chama modelo nem API. Capturas: `KIT_LOCAL=~/projetos/formaca
 
 - Publicar (repo do curso + kit + Pages) só quando o Nei aprovar; antes disso, `validar.py --links` acusa 404 no link do kit (esperado).
 - Revisor independente (quem chamou roda).
-- Sem captura real de sessão do Claude Code (o `claude -p` foi negado nesta sessão): as práticas E2 das aulas 5–7 são feitas pelo aluno na sessão dele, com "pronto quando" estrutural.
+- Não testado numa sessão real: o deny do `.env`, os subagentes e o hook carregando dentro do Claude Code aberto em `loja/` (a documentação confirma a pasta; o hook foi testado só por `echo`). Sem captura real de sessão do Claude Code (o `claude -p` foi negado nesta sessão): as práticas E2 das aulas 5–7 são feitas pelo aluno na sessão dele, com "pronto quando" estrutural.
 - EN/ES não feitos.

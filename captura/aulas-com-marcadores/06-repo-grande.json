@@ -314,11 +314,11 @@
           "p": "Onde fica o inventário do projeto?",
           "opcoes": [
             "No CLAUDE.md da raiz, para entrar em toda sessão e nunca ser esquecido",
-            "Num arquivo à parte, citado com @ quando precisa",
             "Numa rule sem paths",
+            "Num arquivo à parte, citado com @ quando precisa",
             "Na memória automática"
           ],
-          "certa": 1,
+          "certa": 2,
           "explica": "Inventário é cola de consulta. Na raiz ou numa rule sem paths, ele entraria em toda sessão.",
           "ref": "fluxo"
         },
@@ -350,11 +350,11 @@
           "p": "Você não sabe em que arquivo mexer. O próximo passo é:",
           "opcoes": [
             "pedir a mudança mesmo assim e deixar o Claude procurar pelo projeto",
-            "colar o projeto inteiro na conversa",
             "perguntar com o @INVENTARIO.md citado, sem explorar o resto",
+            "colar o projeto inteiro na conversa",
             "criar um CLAUDE.md maior"
           ],
-          "certa": 2,
+          "certa": 1,
           "explica": "Primeiro onde, depois o quê. O inventário responde sem que o Claude leia o projeto inteiro.",
           "ref": "fluxo"
         }

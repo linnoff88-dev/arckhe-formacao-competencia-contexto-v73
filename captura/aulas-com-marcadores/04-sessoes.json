@@ -106,6 +106,15 @@
           "col": 2,
           "lin": 3,
           "detalhe": "A decisão vira uma linha numa rule ou no CLAUDE.md. Da próxima vez, ninguém precisa garimpar."
+        },
+        {
+          "id": "segue",
+          "titulo": "Segue",
+          "sub": "o trabalho",
+          "icone": "seta",
+          "col": 1,
+          "lin": 3,
+          "detalhe": "Com a janela certa e as decisões à mão, faça o pedido. No próximo, as mesmas perguntas."
         }
       ],
       "ligacoes": [
@@ -124,6 +133,10 @@
           "rot": "mesmo"
         },
         {
+          "de": "nova",
+          "para": "passado"
+        },
+        {
           "de": "longa",
           "para": "compacta",
           "rot": "sim"
@@ -132,6 +145,10 @@
           "de": "longa",
           "para": "passado",
           "rot": "não"
+        },
+        {
+          "de": "compacta",
+          "para": "segue"
         },
         {
           "de": "passado",
@@ -144,9 +161,7 @@
         },
         {
           "de": "regra",
-          "para": "pedido",
-          "rot": "segue",
-          "volta": "esq"
+          "para": "segue"
         }
       ],
       "passos": [
@@ -190,11 +205,11 @@
         {
           "acende": [
             "regra",
-            "pedido"
+            "segue"
           ],
           "ligar": [
             "garimpo>regra",
-            "regra>pedido"
+            "regra>segue"
           ],
           "titulo": "E a decisão vira regra.",
           "texto": "O que você garimpou uma vez não precisa ser garimpado de novo."
@@ -330,12 +345,12 @@
         {
           "p": "Você precisa de uma decisão de uma sessão de 3 semanas atrás, que teve 400 mensagens. O melhor é:",
           "opcoes": [
-            "retomar a sessão inteira com /resume e perguntar a decisão no fim",
             "garimpar o trecho e trazer só a decisão",
+            "retomar a sessão inteira com /resume e perguntar a decisão no fim",
             "copiar o .jsonl inteiro para o CLAUDE.md",
             "começar do zero e decidir de novo"
           ],
-          "certa": 1,
+          "certa": 0,
           "explica": "Retomar recarrega as 400 mensagens, com leituras velhas e becos sem saída. O garimpo traz só o que importa.",
           "ref": "fluxo"
         },
@@ -354,12 +369,12 @@
         {
           "p": "Você terminou o frete e vai mexer no site. O que fazer?",
           "opcoes": [
-            "Abrir uma sessão nova (ou /clear) e dar nome a ela",
             "Continuar na mesma sessão para aproveitar o contexto",
+            "Abrir uma sessão nova (ou /clear) e dar nome a ela",
             "Rodar /compact e seguir",
             "Copiar a conversa para o site"
           ],
-          "certa": 0,
+          "certa": 1,
           "explica": "Assunto novo, sessão nova. O contexto do frete só atrapalharia o site.",
           "ref": "fluxo"
         },

@@ -125,8 +125,7 @@
         {
           "de": "pre",
           "para": "inicio",
-          "rot": "volta",
-          "volta": "esq"
+          "rot": "volta"
         },
         {
           "de": "trabalho",
@@ -316,22 +315,22 @@
           "opcoes": [
             "Porque o hook é mais rápido de escrever",
             "Porque o CLAUDE.md não aceita nomes de arquivo",
-            "Porque o hook roda em todo começo de sessão; a frase é um pedido que pode ser pulado",
-            "Porque o hook não gasta nada da janela"
+            "Porque o hook não gasta nada da janela",
+            "Porque o hook roda em todo começo de sessão; a frase é um pedido que pode ser pulado"
           ],
-          "certa": 2,
+          "certa": 3,
           "explica": "CLAUDE.md é contexto, não obrigação. O hook é garantido. E ele gasta janela, sim: o PRIME entra nela.",
           "ref": "passos"
         },
         {
           "p": "O que o PreCompact faz com o que o hook imprime?",
           "opcoes": [
-            "Usa como instrução para o resumo da compactação",
             "Cancela a compactação",
             "Grava o texto no MEMORY.md da memória automática do repositório",
+            "Usa como instrução para o resumo da compactação",
             "Mostra só para você, na tela"
           ],
-          "certa": 0,
+          "certa": 2,
           "explica": "No PreCompact, a saída do hook guia o resumo. É assim que as decisões e o próximo passo sobrevivem.",
           "ref": "fluxo"
         },
@@ -339,23 +338,23 @@
           "p": "Qual é o tamanho certo do PRIME?",
           "opcoes": [
             "O maior possível, para a sessão já começar sabendo tudo do projeto",
+            "Curto, menos de 200 tokens: o detalhe fica em contexto.md",
             "Igual ao CLAUDE.md",
-            "Tanto faz, porque entra só uma vez",
-            "Curto, menos de 200 tokens: o detalhe fica em contexto.md"
+            "Tanto faz, porque entra só uma vez"
           ],
-          "certa": 3,
+          "certa": 1,
           "explica": "Ele entra em toda sessão, como a raiz. O detalhe fica nos arquivos lidos só quando a tarefa pede.",
           "ref": "passos"
         },
         {
           "p": "Depois de uma compactação, o PRIME volta à janela porque…",
           "opcoes": [
-            "o resumo copia tudo",
             "o SessionStart dispara de novo, com origem compact",
+            "o resumo copia tudo",
             "o Claude relê a pasta .memory sozinho",
             "o MEMORY.md aponta para ele"
           ],
-          "certa": 1,
+          "certa": 0,
           "explica": "O SessionStart também dispara depois da compactação, e o hook injeta o PRIME de novo.",
           "ref": "fluxo"
         }

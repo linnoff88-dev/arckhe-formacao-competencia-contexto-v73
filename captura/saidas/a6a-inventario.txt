@@ -2,7 +2,7 @@
 
 ## Pastas
 
-- `./` · 3 arquivo(s) · 24 linhas
+- `./` · 2 arquivo(s) · 24 linhas
 - `api/` · 3 arquivo(s) · 17 linhas
 - `app/` · 4 arquivo(s) · 49 linhas
 - `docs/` · 1 arquivo(s) · 5 linhas
@@ -18,3 +18,22 @@
 ## Instruções para o agente
 
 - `CLAUDE.md` · 19 linhas
+- `api/CLAUDE.md` · 4 linhas
+- `.claude/rules/api.md` · 12 linhas
+- `.claude/rules/docs.md` · 10 linhas
+- `.claude/rules/estoque.md` · 10 linhas
+- `.claude/rules/frete.md` · 9 linhas
+- `.claude/rules/testes.md` · 10 linhas
+
+## Testes
+
+- `tests/test_frete.py` · 4 teste(s)
+- `tests/test_pedidos.py` · 4 teste(s)
+- total: 8 teste(s)
+
+## Para preencher com os subagentes
+
+- O que cada pasta faz, em uma frase.
+- Código morto ou duplicado.
+- Bugs conhecidos e testes que falham.
+- Lista curta: os arquivos que você mais vai editar.
