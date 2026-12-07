@@ -219,7 +219,7 @@
         {
           "rot": "Arquivo · prompts/cartoes.md (tag aula6)",
           "icone": "arquivo",
-          "conteudo": "# Cartões de prompt para projeto grande\n\nRegra de todos: diga ONDE olhar antes de dizer O QUE fazer. Troque o que está entre [colchetes].\n\n## Inventário (uma vez, ao chegar num projeto)\nRodei `python3 ../ferramentas/inventario.py . > INVENTARIO.md`. Use um subagente Explore por pasta de primeiro nível para completar o INVENTARIO.md:\no que cada pasta faz em uma frase, código morto, bugs conhecidos, testes que falham e uma lista curta dos arquivos que eu mais vou editar.\nCurto e em português simples. Não mude nenhum outro arquivo.\n\n## 1. Reconhecer\nAntes de mudar qualquer coisa, leia [arquivo] e me explique em 5 linhas como [assunto] funciona hoje.\n\n## 2. Varredura paralela\nUse três subagentes, um para cada área ([área 1], [área 2], [área 3]), e me diga como elas se ligam. Só o resumo volta para cá.\n\n## 3. Correção cirúrgica\nEm [arquivo], a função [função] faz [o que faz de errado]. A regra certa é [regra]. Corrija só essa função e rode [comando de teste].\n\n## 4. Planta (modo plano)\nQuero [recurso novo]. Analise [pasta 1] e [pasta 2] e proponha um plano de implementação. Não edite nada até eu aprovar.\n\n## 5. Efeito cascata\nAcabei de mudar [o quê] em [arquivo]. O que mais no projeto precisa mudar para acompanhar? Liste arquivo e linha.\n\n## 6. Guarda\nRevise o meu último commit e confira se ele respeita as regras do CLAUDE.md e das rules que valem para os arquivos que mudaram."
+          "conteudo": "# Cartões de prompt para projeto grande\n\nRegra de todos: diga ONDE olhar antes de dizer O QUE fazer. Troque o que está entre [colchetes].\n\n## Inventário (uma vez, ao chegar num projeto)\nRodei `python3 ~/formacao-competencia-contexto-kit/ferramentas/inventario.py . > INVENTARIO.md`. Use um subagente Explore por pasta de primeiro nível para completar o INVENTARIO.md:\no que cada pasta faz em uma frase, código morto, bugs conhecidos, testes que falham e uma lista curta dos arquivos que eu mais vou editar.\nCurto e em português simples. Não mude nenhum outro arquivo.\n\n## 1. Reconhecer\nAntes de mudar qualquer coisa, leia [arquivo] e me explique em 5 linhas como [assunto] funciona hoje.\n\n## 2. Varredura paralela\nUse três subagentes, um para cada área ([área 1], [área 2], [área 3]), e me diga como elas se ligam. Só o resumo volta para cá.\n\n## 3. Correção cirúrgica\nEm [arquivo], a função [função] faz [o que faz de errado]. A regra certa é [regra]. Corrija só essa função e rode [comando de teste].\n\n## 4. Planta (modo plano)\nQuero [recurso novo]. Analise [pasta 1] e [pasta 2] e proponha um plano de implementação. Não edite nada até eu aprovar.\n\n## 5. Efeito cascata\nAcabei de mudar [o quê] em [arquivo]. O que mais no projeto precisa mudar para acompanhar? Liste arquivo e linha.\n\n## 6. Guarda\nRevise o meu último commit (ou, se você não faz commit, as mudanças ainda não salvas no git, que o `git diff` mostra) e confira se ele respeita as regras do CLAUDE.md e das rules que valem para os arquivos que mudaram."
         }
       ]
     },
@@ -326,9 +326,9 @@
           "p": "Qual pedido gasta menos janela?",
           "opcoes": [
             "\"Conserta o bug do frete\"",
-            "\"Olha o projeto todo e vê o que está errado\"",
+            "\"Olha o projeto todo e vê o que está errado no frete\"",
             "\"Melhora o código do frete\"",
-            "\"Em app/frete.py, calcular cobra frete em 150; corrija e rode os testes\""
+            "\"Em app/frete.py, corrija calcular e rode os testes\""
           ],
           "certa": 3,
           "explica": "O pedido com arquivo, função e teste leva o Claude direto ao lugar. Os vagos o fazem explorar o projeto.",

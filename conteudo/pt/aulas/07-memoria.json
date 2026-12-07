@@ -300,7 +300,7 @@
           "id": "e3",
           "titulo": "E3 · O PRIME do seu projeto",
           "min": "15 min",
-          "texto": "No seu projeto, copie <code>.memory/</code>, <code>.claude/hooks/prime.py</code> e o bloco <code>hooks</code> do settings.json da loja, e escreva o seu PRIME.",
+          "texto": "No seu projeto, copie <code>.memory/</code> e <code>.claude/hooks/prime.py</code> da loja e escreva o seu PRIME. Para o <code>.claude/settings.json</code>, cole inteiro o da loja mostrado acima: ele já junta o deny da aula 3 e os hooks, sem você precisar mexer em vírgula ou chave.",
           "pronto": "o <code>medir.py</code> do seu projeto mostra o PRIME na camada SEMPRE com menos de 200 tokens, e o echo do SessionStart devolve o JSON."
         }
       ]
@@ -314,9 +314,9 @@
           "p": "Por que usar um hook em vez de \"leia o PRIME.md ao começar\" no CLAUDE.md?",
           "opcoes": [
             "Porque o hook é mais rápido de escrever",
-            "Porque o CLAUDE.md não aceita nomes de arquivo",
+            "Porque o CLAUDE.md não aceita nomes de arquivo nem caminhos",
             "Porque o hook não gasta nada da janela",
-            "Porque o hook roda em todo começo de sessão; a frase é um pedido que pode ser pulado"
+            "Porque o hook roda sempre; a frase pode ser pulada"
           ],
           "certa": 3,
           "explica": "CLAUDE.md é contexto, não obrigação. O hook é garantido. E ele gasta janela, sim: o PRIME entra nela.",

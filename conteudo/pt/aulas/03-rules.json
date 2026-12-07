@@ -298,7 +298,7 @@
           "id": "e3",
           "titulo": "E3 · A trava",
           "min": "5 min",
-          "texto": "Ponha <code>Read(./.env)</code> em <code>permissions.deny</code> no <code>.claude/settings.json</code> do seu projeto. Numa sessão nova, peça: \"leia o .env\".",
+          "texto": "Na raiz do seu projeto, crie um <code>.env</code> de teste com uma linha falsa (<code>SENHA_TESTE=123</code>). Ponha <code>Read(./.env)</code> em <code>permissions.deny</code> no <code>.claude/settings.json</code> do projeto. Numa sessão nova, peça: \"leia o .env\".",
           "pronto": "o Claude responde que a leitura foi negada pela permissão."
         }
       ]

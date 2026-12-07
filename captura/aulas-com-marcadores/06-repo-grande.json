@@ -326,9 +326,9 @@
           "p": "Qual pedido gasta menos janela?",
           "opcoes": [
             "\"Conserta o bug do frete\"",
-            "\"Olha o projeto todo e vê o que está errado\"",
+            "\"Olha o projeto todo e vê o que está errado no frete\"",
             "\"Melhora o código do frete\"",
-            "\"Em app/frete.py, calcular cobra frete em 150; corrija e rode os testes\""
+            "\"Em app/frete.py, corrija calcular e rode os testes\""
           ],
           "certa": 3,
           "explica": "O pedido com arquivo, função e teste leva o Claude direto ao lugar. Os vagos o fazem explorar o projeto.",

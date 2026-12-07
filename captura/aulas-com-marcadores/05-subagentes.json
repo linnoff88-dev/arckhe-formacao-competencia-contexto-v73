@@ -336,9 +336,9 @@
           "p": "Delegar a subagentes reduz o uso do seu plano?",
           "opcoes": [
             "Sim, subagente é de graça",
-            "Sim, porque rodam sempre num modelo menor",
+            "Sim, porque eles rodam sempre num modelo menor",
             "Não, e ainda enchem a sua janela",
-            "Não necessariamente: eles também consomem o plano; o que economizam é a sua janela"
+            "Não: consomem o plano; economizam a janela"
           ],
           "certa": 3,
           "explica": "Cada subagente faz as próprias chamadas, que contam no mesmo limite. O ganho é a janela principal limpa.",
