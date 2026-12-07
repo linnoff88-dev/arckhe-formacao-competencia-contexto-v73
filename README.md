@@ -18,3 +18,9 @@ Sete aulas para quem já usa o Claude Code: medir o que entra na janela, cortar 
 7. ⚙️ Portão: `python3 gerar.py && python3 validar.py --links` e `node ~/.claude/skills/formato-curso-v73/scripts/conferir-tela.cjs .`.
 8. 🤖 Revisor independente (agente novo, quem escreveu não revisa).
 9. 🧠 Publicar (repo + Pages + kit) só depois da aprovação do Nei.
+
+## Mais no INEMA.CLUB
+
+- [Ficha deste curso](https://www.inema.club/cursos/396-formacao-competencia-com-agentes-2-contexto-o-que-o-agente-le-v7-3/)
+- [Guia: como aprender inteligência artificial](https://www.inema.club/aprender-inteligencia-artificial/)
+- [Todos os cursos](https://www.inema.club/cursos/)
