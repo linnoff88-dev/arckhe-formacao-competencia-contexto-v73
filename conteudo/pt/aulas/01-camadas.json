@@ -300,7 +300,7 @@
           "id": "e1",
           "titulo": "E1 · Medir a loja",
           "min": "5 min",
-          "texto": "Rode o bloco <b>baixar o kit e medir</b>. Enquanto o kit não estiver no GitHub, troque o clone do bloco por <code>git clone ~/projetos/formacao-competencia-contexto-kit ~/formacao-competencia-contexto-kit</code> (mesmas tags; cada tag é uma foto do kit no fim de uma aula).",
+          "texto": "Rode o bloco <b>baixar o kit e medir</b>. Cada tag do kit é uma foto dele no fim de uma aula.",
           "pronto": "a saída mostra <code>CLAUDE.md 225 linhas</code> na camada SEMPRE e a seção SOB DEMANDA vazia."
         },
         {
