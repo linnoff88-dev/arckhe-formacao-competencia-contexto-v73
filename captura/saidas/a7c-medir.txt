@@ -1,0 +1,5 @@
+Projeto: loja
+SEMPRE (entra em toda sessão, antes do 1º pedido):
+  CLAUDE.md                            23 linhas  ≈  291 tokens   raiz
+  .memory/PRIME.md                      5 linhas  ≈   98 tokens   hook SessionStart
+  total sempre: ≈389 tokens

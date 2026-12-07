@@ -1,0 +1,385 @@
+{
+  "slug": "rules",
+  "num": 3,
+  "menu": "Rules",
+  "titulo": "Cada regra no lugar certo: pasta, caminho e trava",
+  "titulo_curto": "Rules e pastas",
+  "minutos": 15,
+  "lead": "Tirar da raiz não é jogar fora. Regra que vale só para a API vai para onde só a API a vê: uma rule com caminho ou um CLAUDE.md dentro da pasta. E o que o Claude não deve ler, como o .env, se tranca nas permissões, porque escrever \"não leia\" é pedido, não trava.",
+  "objetivo": "mostrar com o medir.py que mexer em api/rotas.py traz só as regras da API, e trancar a leitura do .env nas permissões.",
+  "competencias": [
+    "escrever-rule-com-paths",
+    "usar-claude-md-de-pasta",
+    "trancar-segredo"
+  ],
+  "pecas": [
+    "pasta",
+    "rules",
+    "janela"
+  ],
+  "aprende": [
+    {
+      "t": "Rule com paths × CLAUDE.md de pasta: quando usar cada um"
+    },
+    {
+      "t": "Os padrões do campo paths"
+    },
+    {
+      "t": "Por que trancar o .env em permissions.deny, e o que a trava não cobre"
+    }
+  ],
+  "hero_alt": "Um molho de chaves com etiquetas de cores diferentes, uma delas na fechadura.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "O Claude abre um arquivo",
+      "sub": "Clique em Próximo passo. O que entra depende do arquivo.",
+      "nos": [
+        {
+          "id": "abre",
+          "titulo": "Abre",
+          "sub": "api/rotas.py",
+          "icone": "arquivo",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "O Claude lê ou edita um arquivo, pela ferramenta Read/Edit ou com um <code>cat</code> desse arquivo."
+        },
+        {
+          "id": "casa",
+          "titulo": "Casa?",
+          "sub": "campo paths",
+          "icone": "alvo",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "Alguma rule de <code>.claude/rules/</code> tem um padrão em <code>paths</code> que casa com o caminho?"
+        },
+        {
+          "id": "rule",
+          "titulo": "Rule",
+          "sub": "rules/api.md",
+          "icone": "lista",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "A rule entra na janela. As outras rules com paths ficam fora."
+        },
+        {
+          "id": "pasta",
+          "titulo": "Pasta?",
+          "sub": "tem CLAUDE.md",
+          "icone": "pasta",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "A pasta do arquivo tem um CLAUDE.md próprio?"
+        },
+        {
+          "id": "local",
+          "titulo": "De pasta",
+          "sub": "api/CLAUDE.md",
+          "icone": "arquivo",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "O CLAUDE.md da pasta entra uma vez, quando o Claude mexe em algo nela."
+        },
+        {
+          "id": "env",
+          "titulo": ".env?",
+          "sub": "segredo",
+          "icone": "cadeado",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "Se o pedido for ler o <code>.env</code>, a regra <code>Read(./.env)</code> em <code>permissions.deny</code> nega."
+        },
+        {
+          "id": "janela",
+          "titulo": "Janela",
+          "sub": "só o que serve",
+          "icone": "camadas",
+          "col": 2,
+          "lin": 3,
+          "detalhe": "Na janela: a raiz, mais só as regras desta parte do projeto."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "abre",
+          "para": "casa"
+        },
+        {
+          "de": "casa",
+          "para": "rule",
+          "rot": "sim"
+        },
+        {
+          "de": "casa",
+          "para": "pasta",
+          "rot": "e"
+        },
+        {
+          "de": "pasta",
+          "para": "local",
+          "rot": "sim"
+        },
+        {
+          "de": "abre",
+          "para": "env",
+          "rot": "é .env"
+        },
+        {
+          "de": "rule",
+          "para": "janela",
+          "volta": "dir"
+        },
+        {
+          "de": "local",
+          "para": "janela"
+        },
+        {
+          "de": "env",
+          "para": "janela",
+          "rot": "negado"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "abre",
+            "casa",
+            "rule"
+          ],
+          "ligar": [
+            "abre>casa",
+            "casa>rule"
+          ],
+          "titulo": "O caminho casa.",
+          "texto": "<code>api/rotas.py</code> casa com <code>api/**/*.py</code>: a rule da API entra. A de testes e a de docs, não."
+        },
+        {
+          "acende": [
+            "pasta",
+            "local"
+          ],
+          "ligar": [
+            "casa>pasta",
+            "pasta>local"
+          ],
+          "titulo": "A pasta tem o seu CLAUDE.md.",
+          "texto": "<code>api/CLAUDE.md</code> entra porque o Claude mexeu em algo dentro de <code>api/</code>."
+        },
+        {
+          "acende": [
+            "rule",
+            "local",
+            "janela"
+          ],
+          "ligar": [
+            "rule>janela",
+            "local>janela"
+          ],
+          "titulo": "Só o que serve.",
+          "texto": "A janela recebe a raiz e as duas instruções da API. Mexendo em <code>app/frete.py</code>, nada disso entraria."
+        },
+        {
+          "acende": [
+            "abre",
+            "env",
+            "janela"
+          ],
+          "ligar": [
+            "abre>env",
+            "env>janela"
+          ],
+          "titulo": "O segredo fica trancado.",
+          "texto": "Pedir para ler o <code>.env</code> esbarra na regra de deny. É uma trava, não um pedido."
+        }
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Qual usar",
+      "sub": "Os dois só entram quando servem. A diferença é o que dispara.",
+      "passos": [
+        {
+          "titulo": "Rule com paths",
+          "sub": "por padrão",
+          "texto": [
+            "Arquivo em <code>.claude/rules/</code> com <code>paths</code> no topo. Casa com padrões que atravessam pastas: <code>**/*.py</code> (todo .py), <code>tests/**/*.py</code> (tudo em tests), <code>src/**/*.{ts,tsx}</code>.",
+            "<code>paths</code> é o único campo que o Claude Code lê numa rule. Sem ele, a rule entra sempre."
+          ]
+        },
+        {
+          "titulo": "CLAUDE.md de pasta",
+          "sub": "por lugar",
+          "texto": [
+            "Um CLAUDE.md dentro da subpasta. Bom para o mapa da pasta: \"rotas.py é a única porta; siga o formato de post_pedido\"."
+          ]
+        },
+        {
+          "titulo": "A trava",
+          "sub": "permissions.deny",
+          "texto": [
+            "<code>Read(./.env)</code> nega a leitura pela ferramenta Read e por comandos como <code>cat .env</code>, e tira o arquivo das buscas.",
+            "Não cobre um script que abre o arquivo sozinho nem um <code>grep -r</code> na pasta. Para trava no sistema, a documentação indica o sandbox."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "As peças da tag aula3",
+      "sub": "A rule da API, o CLAUDE.md da pasta e a trava do .env.",
+      "blocos": [
+        {
+          "rot": "Arquivo · loja/.claude/rules/api.md (tag aula3)",
+          "icone": "arquivo",
+          "conteudo": "---\npaths:\n  - \"api/**/*.py\"\n---\n\n# Regras da API\n\n- Toda rota recebe o corpo e devolve `(status, resposta)`.\n- Erro de entrada do cliente: status 400 com `{\"erro\": \"...\"}`, mensagem curta em português, sem ponto final.\n- Pedido criado: status 201. Nunca devolva 500 de propósito.\n- A rota não calcula nada: chama `app/` e traduz o resultado.\n- Rota nova ganha pelo menos um teste em `tests/test_pedidos.py` com o nome da rota no nome do teste."
+        },
+        {
+          "rot": "Arquivo · loja/api/CLAUDE.md (tag aula3)",
+          "icone": "arquivo",
+          "conteudo": "# Pasta api/\n\n- `rotas.py` é a única porta de entrada: uma função por rota, com o nome `post_<recurso>(corpo)`.\n- Para criar uma rota nova, siga o formato de `post_pedido`."
+        },
+        {
+          "rot": "Arquivo · loja/.claude/settings.json (tag aula3)",
+          "icone": "arquivo",
+          "conteudo": "{\n  \"permissions\": {\n    \"deny\": [\n      \"Read(./.env)\",\n      \"Read(./.env.*)\"\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O que entra ao mexer em cada arquivo",
+      "sub": "O --tocando simula o Claude mexendo num arquivo.",
+      "blocos": [
+        {
+          "rot": "Terminal · mexendo na API e no frete",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-contexto-kit && git checkout -q aula3\npython3 ferramentas/medir.py loja --tocando api/rotas.py\npython3 ferramentas/medir.py loja --tocando app/frete.py | tail -3"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>Projeto: loja\nSEMPRE (entra em toda sessão, antes do 1º pedido):\n  CLAUDE.md                            18 linhas  ≈  222 tokens   raiz\n  total sempre: ≈222 tokens\nSOB DEMANDA (só quando o Claude mexe no lugar certo):\n  api/CLAUDE.md                         4 linhas  ≈   43 tokens   ao mexer em api/\n  .claude/rules/api.md                 12 linhas  ≈  111 tokens   paths: api/**/*.py\n  .claude/rules/docs.md                10 linhas  ≈   64 tokens   paths: docs/**/*.md\n  .claude/rules/estoque.md             10 linhas  ≈   54 tokens   paths: app/estoque.py, app/pedidos.py\n  .claude/rules/testes.md              10 linhas  ≈   60 tokens   paths: tests/**/*.py\nMEXENDO EM api/rotas.py, entra também:\n  api/CLAUDE.md\n  .claude/rules/api.md\nTokens ≈ caracteres ÷ 4 (estimativa). O número exato: /context dentro da sessão.\nMEXENDO EM app/frete.py, entra também:\n  (nada a mais)\nTokens ≈ caracteres ÷ 4 (estimativa). O número exato: /context dentro da sessão.</pre><p>Na API entram duas instruções a mais; no frete, nenhuma (ainda: a aula 4 cria uma).</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Prática: regras no lugar",
+      "sub": "Faça na ordem.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · A loja",
+          "min": "5 min",
+          "texto": "Rode o bloco <b>mexendo na API e no frete</b>.",
+          "pronto": "mexendo em <code>api/rotas.py</code> aparecem <code>api/CLAUDE.md</code> e <code>.claude/rules/api.md</code>; em <code>app/frete.py</code>, <code>(nada a mais)</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · Uma rule sua",
+          "min": "10 min",
+          "texto": "No seu projeto, crie <code>.claude/rules/testes.md</code> com <code>paths</code> para os seus arquivos de teste e mova para lá as regras de teste do CLAUDE.md.",
+          "pronto": "<code>medir.py . --tocando</code> com um arquivo de teste seu lista <code>.claude/rules/testes.md</code>."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · A trava",
+          "min": "5 min",
+          "texto": "Ponha <code>Read(./.env)</code> em <code>permissions.deny</code> no <code>.claude/settings.json</code> do seu projeto. Numa sessão nova, peça: \"leia o .env\".",
+          "pronto": "o Claude responde que a leitura foi negada pela permissão."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste o que aprendeu",
+      "sub": "A explicação aparece depois da sua resposta.",
+      "perguntas": [
+        {
+          "p": "Qual é o nome do campo que limita uma rule a certos arquivos?",
+          "opcoes": [
+            "<code>globs</code>, com a lista de padrões entre colchetes",
+            "<code>paths</code>",
+            "<code>files</code>",
+            "<code>match</code>"
+          ],
+          "certa": 1,
+          "explica": "É <code>paths</code>, e é o único campo que o Claude Code lê numa rule. Os outros são ignorados sem erro, e a rule passaria a entrar sempre.",
+          "ref": "passos"
+        },
+        {
+          "p": "Você quer uma regra para todo arquivo <code>.test.ts</code>, espalhado em várias pastas. O melhor lugar é:",
+          "opcoes": [
+            "um CLAUDE.md em cada pasta que tem teste",
+            "o CLAUDE.md da raiz",
+            "uma rule com paths <code>**/*.test.ts</code>",
+            "um @import na raiz"
+          ],
+          "certa": 2,
+          "explica": "Padrão que atravessa pastas pede rule com paths. CLAUDE.md de pasta repetiria a regra; raiz e @import entram sempre.",
+          "ref": "passos"
+        },
+        {
+          "p": "Escrever \"nunca leia o .env\" no CLAUDE.md…",
+          "opcoes": [
+            "é um pedido: o modelo pode não seguir; a trava é o deny",
+            "tranca o arquivo para qualquer comando",
+            "basta, desde que a frase venha no topo",
+            "faz o Claude Code apagar o arquivo"
+          ],
+          "certa": 0,
+          "explica": "CLAUDE.md é contexto, não configuração obrigatória. Quem nega de verdade é a regra em permissions.deny.",
+          "ref": "passos"
+        },
+        {
+          "p": "Com <code>Read(./.env)</code> no deny, o que ainda passa?",
+          "opcoes": [
+            "A ferramenta Read no .env",
+            "Um <code>cat .env</code>",
+            "A busca por arquivos, que ainda encontraria o .env na pasta do projeto",
+            "Um script que abre o .env por conta própria"
+          ],
+          "certa": 3,
+          "explica": "O deny cobre a ferramenta Read, comandos como cat e as buscas. Script que abre o arquivo sozinho não passa por essa regra: para isso existe o sandbox.",
+          "ref": "passos"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Rule com paths",
+          "texto": "Para padrões de arquivo; entra quando o Claude mexe num arquivo que casa."
+        },
+        {
+          "t": "CLAUDE.md de pasta",
+          "texto": "Para o mapa de uma pasta; entra quando o Claude mexe nela."
+        },
+        {
+          "t": "Trava",
+          "texto": "Segredo se tranca em permissions.deny, não com uma frase no CLAUDE.md."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Documentação: rules em .claude/rules/",
+          "href": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "t": "Documentação: permissões",
+          "href": "https://code.claude.com/docs/en/permissions"
+        }
+      ]
+    }
+  ]
+}

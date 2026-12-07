@@ -1,0 +1,12 @@
+loja/CLAUDE.md: 18 linhas (meta: abaixo de 200) ok
+0 suspeitos. Passe o teste da linha no que sobrou.
+Projeto: loja
+SEMPRE (entra em toda sessão, antes do 1º pedido):
+  CLAUDE.md                            18 linhas  ≈  222 tokens   raiz
+  total sempre: ≈222 tokens
+SOB DEMANDA (só quando o Claude mexe no lugar certo):
+  .claude/rules/api.md                 12 linhas  ≈  111 tokens   paths: api/**/*.py
+  .claude/rules/docs.md                10 linhas  ≈   64 tokens   paths: docs/**/*.md
+  .claude/rules/estoque.md             10 linhas  ≈   54 tokens   paths: app/estoque.py, app/pedidos.py
+  .claude/rules/testes.md              10 linhas  ≈   60 tokens   paths: tests/**/*.py
+Tokens ≈ caracteres ÷ 4 (estimativa). O número exato: /context dentro da sessão.

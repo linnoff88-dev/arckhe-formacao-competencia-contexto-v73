@@ -1,0 +1,413 @@
+{
+  "slug": "sessoes",
+  "num": 4,
+  "menu": "Sessões",
+  "titulo": "Uma sessão por assunto, e o garimpo do que passou",
+  "titulo_curto": "Sessões e garimpo",
+  "minutos": 15,
+  "lead": "Misturar frete, site e financeiro na mesma sessão faz os assuntos disputarem a atenção do modelo. E retomar uma sessão velha inteira traz de volta tudo, inclusive os becos sem saída. O caminho: uma sessão por assunto, com nome, e quando precisar do passado, buscar só o trecho útil e transformar a decisão em regra.",
+  "objetivo": "achar numa conversa antiga a decisão sobre o frete grátis com o garimpo.py e transformá-la numa rule com paths.",
+  "competencias": [
+    "isolar-sessoes",
+    "compactar-com-criterio",
+    "garimpar-conversas"
+  ],
+  "pecas": [
+    "conversa",
+    "garimpo",
+    "janela"
+  ],
+  "aprende": [
+    {
+      "t": "Quando usar /clear, /compact, /rename e /resume"
+    },
+    {
+      "t": "Onde o Claude Code guarda cada sessão, e por quanto tempo"
+    },
+    {
+      "t": "Garimpar a decisão e não a conversa inteira"
+    }
+  ],
+  "hero_alt": "Três monitores lado a lado; um homem olha com foco para o do meio.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Antes de cada pedido",
+      "sub": "Clique em Próximo passo.",
+      "nos": [
+        {
+          "id": "pedido",
+          "titulo": "Pedido",
+          "sub": "novo",
+          "icone": "chat",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Você vai pedir algo ao Claude."
+        },
+        {
+          "id": "assunto",
+          "titulo": "Assunto?",
+          "sub": "o mesmo",
+          "icone": "alvo",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "É o mesmo assunto desta sessão ou outro?"
+        },
+        {
+          "id": "nova",
+          "titulo": "Nova",
+          "sub": "/clear ou outra",
+          "icone": "play",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "Outro assunto: <code>/clear</code> ou outra sessão. Dê nome: <code>/rename frete</code> ou <code>claude -n frete</code>."
+        },
+        {
+          "id": "longa",
+          "titulo": "Longa?",
+          "sub": "a conversa",
+          "icone": "relogio",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "A conversa já está grande e cheia de leituras velhas?"
+        },
+        {
+          "id": "compacta",
+          "titulo": "Compacta",
+          "sub": "com instrução",
+          "icone": "fila",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "<code>/compact mantenha as decisões e o próximo passo</code>: você diz o que o resumo guarda."
+        },
+        {
+          "id": "passado",
+          "titulo": "Passado?",
+          "sub": "precisa",
+          "icone": "memoria",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "Precisa de algo decidido numa sessão antiga?"
+        },
+        {
+          "id": "garimpo",
+          "titulo": "Garimpo",
+          "sub": "só o trecho",
+          "icone": "lupa",
+          "col": 3,
+          "lin": 3,
+          "detalhe": "Busque o termo em todas as sessões e leia só as falas em volta. Nada de retomar a sessão inteira."
+        },
+        {
+          "id": "regra",
+          "titulo": "Regra",
+          "sub": "vira rule",
+          "icone": "lista",
+          "col": 2,
+          "lin": 3,
+          "detalhe": "A decisão vira uma linha numa rule ou no CLAUDE.md. Da próxima vez, ninguém precisa garimpar."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "pedido",
+          "para": "assunto"
+        },
+        {
+          "de": "assunto",
+          "para": "nova",
+          "rot": "outro"
+        },
+        {
+          "de": "assunto",
+          "para": "longa",
+          "rot": "mesmo"
+        },
+        {
+          "de": "longa",
+          "para": "compacta",
+          "rot": "sim"
+        },
+        {
+          "de": "longa",
+          "para": "passado",
+          "rot": "não"
+        },
+        {
+          "de": "passado",
+          "para": "garimpo",
+          "rot": "sim"
+        },
+        {
+          "de": "garimpo",
+          "para": "regra"
+        },
+        {
+          "de": "regra",
+          "para": "pedido",
+          "rot": "segue",
+          "volta": "esq"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "pedido",
+            "assunto",
+            "nova"
+          ],
+          "ligar": [
+            "pedido>assunto",
+            "assunto>nova"
+          ],
+          "titulo": "Assunto novo, sessão nova.",
+          "texto": "Uma sessão por assunto, com nome. O <code>/resume</code> mostra as sessões deste repositório; <code>claude --resume frete</code> volta pelo nome."
+        },
+        {
+          "acende": [
+            "longa",
+            "compacta"
+          ],
+          "ligar": [
+            "assunto>longa",
+            "longa>compacta"
+          ],
+          "titulo": "Longa: compacte com instrução.",
+          "texto": "<code>/compact</code> aceita o que manter. Sem instrução, o resumo decide sozinho."
+        },
+        {
+          "acende": [
+            "passado",
+            "garimpo"
+          ],
+          "ligar": [
+            "longa>passado",
+            "passado>garimpo"
+          ],
+          "titulo": "Precisa do passado: garimpe.",
+          "texto": "Retomar uma sessão velha recarrega tudo. Garimpar traz só o trecho, sem os arquivos lidos e as saídas de comando."
+        },
+        {
+          "acende": [
+            "regra",
+            "pedido"
+          ],
+          "ligar": [
+            "garimpo>regra",
+            "regra>pedido"
+          ],
+          "titulo": "E a decisão vira regra.",
+          "texto": "O que você garimpou uma vez não precisa ser garimpado de novo."
+        }
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Onde ficam as sessões",
+      "sub": "Saber disso é o que torna o garimpo possível.",
+      "passos": [
+        {
+          "titulo": "O arquivo",
+          "sub": ".jsonl",
+          "texto": [
+            "Cada sessão fica em <code>~/.claude/projects/&lt;pasta&gt;/&lt;id&gt;.jsonl</code>; a pasta é o caminho do projeto com os sinais trocados por <code>-</code>. Uma linha por mensagem, resultado de ferramenta ou registro interno.",
+            "O formato é interno e muda entre versões: o script do kit ignora a linha que não entende."
+          ]
+        },
+        {
+          "titulo": "O prazo",
+          "sub": "30 dias",
+          "texto": [
+            "Por padrão, o Claude Code apaga as sessões com mais de 30 dias (<code>cleanupPeriodDays</code> no settings.json muda isso). Decisão importante vira regra antes de sumir."
+          ]
+        },
+        {
+          "titulo": "Outros projetos",
+          "sub": "Ctrl+A",
+          "texto": [
+            "O <code>/resume</code> abre nas sessões deste repositório; <code>Ctrl+A</code> mostra as de todos os projetos. O garimpo.py busca em todos de uma vez."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Garimpar no kit",
+      "sub": "O kit traz conversas de exemplo de três projetos. Sem --raiz, o mesmo script lê as suas, em ~/.claude/projects.",
+      "blocos": [
+        {
+          "rot": "Terminal · quais projetos têm conversa",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-contexto-kit && git checkout -q aula4\npython3 ferramentas/garimpo.py projetos --raiz conversas-exemplo/projects"
+        },
+        {
+          "rot": "Terminal · buscar em todos os projetos",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-contexto-kit && git checkout -q aula4\npython3 ferramentas/garimpo.py buscar \"frete grátis\" --raiz conversas-exemplo/projects"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "projetos (07/12/2026)",
+            "html": "<pre>/home/bia/financas       1 sessão(ões)  última: 2026-11-01  0.4 KB\n/home/bia/loja           2 sessão(ões)  última: 2026-11-20  2.7 KB\n/home/bia/site           1 sessão(ões)  última: 2026-10-05  0.5 KB</pre>"
+          },
+          {
+            "rot": "buscar (07/12/2026)",
+            "html": "<pre>/home/bia/loja       3f2a9c10  2026-10-02 14:01  você : Quero revisar a regra do frete grátis. Hoje é acima de 150?\n/home/bia/loja       3f2a9c10  2026-10-02 14:01  Claude: Hoje o código dá frete grátis quando o subtotal passa de 150.\n/home/bia/loja       3f2a9c10  2026-10-02 14:02  você : Decidimos com a dona: o frete grátis vale a partir de R$ 150 inclusive…\n/home/bia/loja       3f2a9c10  2026-10-02 14:02  Claude: Anotado: frete grátis a partir de 150, inclusive. Quer que eu mude o c…\n/home/bia/site       b7e0a3f4  2026-10-05 16:20  você : No site, coloca um aviso de frete grátis no topo.\n/home/bia/site       b7e0a3f4  2026-10-05 16:21  Claude: Coloquei o aviso: 'Frete grátis acima de R$ 150'.\n6 trecho(s) com \"frete grátis\" em 4 sessões.</pre><p>Duas versões: na loja, \"a partir de 150 inclusive\"; no site, \"acima de 150\". A decisão é a da loja (com a dona); o aviso do site ficou errado.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Ler só o trecho, e virar regra",
+      "sub": "O mostrar traz as falas em volta do termo e deixa de fora as linhas de ferramenta.",
+      "blocos": [
+        {
+          "rot": "Terminal · só as falas em volta da decisão",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-contexto-kit && git checkout -q aula4\npython3 ferramentas/garimpo.py mostrar 3f2a --termo inclusive --raiz conversas-exemplo/projects"
+        },
+        {
+          "rot": "Arquivo · loja/.claude/rules/frete.md (tag aula4)",
+          "icone": "arquivo",
+          "conteudo": "---\npaths:\n  - \"app/frete.py\"\n  - \"tests/test_frete.py\"\n---\n\n# Regras do frete\n\n- Frete grátis a partir de R$ 150,00, inclusive: pedido de exatamente 150 não paga frete (decidido com a dona em 02/10/2026)."
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>sessão 3f2a9c10 · /home/bia/loja\n  2026-10-02 14:01  Claude: Hoje o código dá frete grátis quando o subtotal passa de 150.\n  2026-10-02 14:02  você : Decidimos com a dona: o frete grátis vale a partir de R$ 150 inclusive. Pedido de exatamente 150 também não paga frete.\n  2026-10-02 14:02  Claude: Anotado: frete grátis a partir de 150, inclusive. Quer que eu mude o código agora?\n  2026-10-02 14:03  você : Agora não, depois. Vamos olhar o estoque.\n4 fala(s) mostradas · 1 linha(s) de ferramenta omitidas.</pre>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Prática: garimpar",
+      "sub": "Faça na ordem.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · A decisão do frete",
+          "min": "5 min",
+          "texto": "Rode os três blocos desta aula.",
+          "pronto": "você acha a fala de 02/10/2026 com \"a partir de R$ 150 inclusive\" e sabe dizer por que o aviso do site está errado."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · As suas conversas",
+          "min": "5 min",
+          "texto": "Rode <code>python3 ~/formacao-competencia-contexto-kit/ferramentas/garimpo.py projetos</code>, sem --raiz.",
+          "pronto": "aparece a lista dos seus projetos com o número de sessões de cada um."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · Uma decisão sua vira regra",
+          "min": "10 min",
+          "texto": "Busque com <code>buscar</code> uma decisão que você tomou com o Claude nas últimas semanas e leia o trecho com <code>mostrar</code>.",
+          "pronto": "a decisão está numa linha nova de uma rule ou do CLAUDE.md, com a data em que foi tomada."
+        },
+        {
+          "id": "e4",
+          "titulo": "E4 · Sessões com nome",
+          "min": "uma semana",
+          "dias": 7,
+          "texto": "Por uma semana, dê nome a toda sessão (<code>/rename</code>) e abra uma nova a cada assunto.",
+          "pronto": "o <code>/resume</code> mostra suas sessões da semana com nome, uma por assunto."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste o que aprendeu",
+      "sub": "A explicação aparece depois da sua resposta.",
+      "perguntas": [
+        {
+          "p": "Você precisa de uma decisão de uma sessão de 3 semanas atrás, que teve 400 mensagens. O melhor é:",
+          "opcoes": [
+            "retomar a sessão inteira com /resume e perguntar a decisão no fim",
+            "garimpar o trecho e trazer só a decisão",
+            "copiar o .jsonl inteiro para o CLAUDE.md",
+            "começar do zero e decidir de novo"
+          ],
+          "certa": 1,
+          "explica": "Retomar recarrega as 400 mensagens, com leituras velhas e becos sem saída. O garimpo traz só o que importa.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Por que transformar a decisão garimpada em regra logo?",
+          "opcoes": [
+            "Porque o garimpo só funciona uma vez",
+            "Porque rule é mais barata que CLAUDE.md sempre",
+            "Porque as sessões somem depois de 30 dias por padrão, e ninguém precisa garimpar de novo",
+            "Porque o Claude não lê .jsonl"
+          ],
+          "certa": 2,
+          "explica": "O prazo padrão é de 30 dias. E decisão que vira regra entra quando serve, sem ninguém precisar lembrar dela.",
+          "ref": "passos"
+        },
+        {
+          "p": "Você terminou o frete e vai mexer no site. O que fazer?",
+          "opcoes": [
+            "Abrir uma sessão nova (ou /clear) e dar nome a ela",
+            "Continuar na mesma sessão para aproveitar o contexto",
+            "Rodar /compact e seguir",
+            "Copiar a conversa para o site"
+          ],
+          "certa": 0,
+          "explica": "Assunto novo, sessão nova. O contexto do frete só atrapalharia o site.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "O garimpo.py deixa de fora as linhas de ferramenta porque…",
+          "opcoes": [
+            "o Claude Code não grava essas linhas nos arquivos .jsonl da sessão",
+            "elas estão criptografadas",
+            "elas não têm data",
+            "são o que mais pesa e o que menos serve numa sessão nova"
+          ],
+          "certa": 3,
+          "explica": "Arquivos lidos e saídas de comando enchem a janela e ficam velhos rápido. A decisão está nas falas.",
+          "ref": "codigo"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Uma sessão por assunto",
+          "texto": "/clear ou sessão nova, com nome (/rename, claude -n)."
+        },
+        {
+          "t": "Compactar com instrução",
+          "texto": "/compact dizendo o que o resumo guarda."
+        },
+        {
+          "t": "Garimpo",
+          "texto": "Busque o trecho em ~/.claude/projects e transforme a decisão em regra antes dos 30 dias."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Documentação: gerenciar sessões",
+          "href": "https://code.claude.com/docs/en/sessions"
+        },
+        {
+          "t": "Documentação: comandos",
+          "href": "https://code.claude.com/docs/en/commands"
+        }
+      ]
+    }
+  ]
+}

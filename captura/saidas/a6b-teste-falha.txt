@@ -1,0 +1,13 @@
+..F.....
+======================================================================
+FAIL: test_exatamente_150_frete_gratis (tests.test_frete.TestFrete.test_exatamente_150_frete_gratis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/formacao-competencia-contexto-kit/loja/tests/test_frete.py", line 14, in test_exatamente_150_frete_gratis
+    self.assertEqual(frete.calcular(150.0, "nordeste"), 0.0)
+AssertionError: 25.0 != 0.0
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+FAILED (failures=1)

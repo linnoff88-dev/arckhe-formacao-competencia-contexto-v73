@@ -1,0 +1,7 @@
+Projeto: loja
+SEMPRE (entra em toda sessão, antes do 1º pedido):
+  CLAUDE.md                           225 linhas  ≈ 1647 tokens   raiz
+  total sempre: ≈1647 tokens
+SOB DEMANDA (só quando o Claude mexe no lugar certo):
+  (nada: tudo está no que entra sempre)
+Tokens ≈ caracteres ÷ 4 (estimativa). O número exato: /context dentro da sessão.

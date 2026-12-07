@@ -1,0 +1,20 @@
+loja/CLAUDE.md: 225 linhas (meta: abaixo de 200) ACIMA
+  linha 3: [sumário] ## Sumário  → sumário é para gente, não para o agente
+  linha 49: [começar] ## 3. Como começar  → instalação e primeiros passos: o modelo já sabe
+  linha 74: [exemplo longo] 17 linhas de código  → troque por um ponteiro para o arquivo
+  linhas 76-91: [árvore] ├── CLAUDE.md          este arquivo  → árvore de pastas: o Claude descobre sozinho e ela fica velha
+  linha 103: [segredo] - `PAGAMENTO_CHAVE=troque-pela-chave-do-gateway` — chave do   → segredo ou valor de chave: tire daqui e bloqueie a leitura do .env (aula 3)
+  linha 104: [segredo] - `WHATSAPP_TOKEN=troque-pelo-token` — token do WhatsApp.  → segredo ou valor de chave: tire daqui e bloqueie a leitura do .env (aula 3)
+  linha 111: [genérica] - Escreva código limpo.  → regra genérica: o Claude já faz sem você pedir
+  linha 112: [genérica] - Use nomes claros para variáveis e funções.  → regra genérica: o Claude já faz sem você pedir
+  linha 113: [genérica] - Siga a PEP 8.  → regra genérica: o Claude já faz sem você pedir
+  linha 117: [genérica] - Use Python.  → regra genérica: o Claude já faz sem você pedir
+  linha 120: [genérica] - Pense antes de escrever.  → regra genérica: o Claude já faz sem você pedir
+  linha 121: [genérica] - Teste o que você fez.  → regra genérica: o Claude já faz sem você pedir
+  linha 122: [genérica] - Seja cuidadoso com performance.  → regra genérica: o Claude já faz sem você pedir
+  linha 160: [velha] - Use `estoque.reservar_v1` para reservas antigas (descontin  → instrução sobre algo velho: citar faz o Claude usar
+  linha 173: [pontual] - O pedido da Dona Célia de 12/03 sai sem frete, combinado p  → regra de um caso só: vira assombração nas próximas sessões
+  linha 174: [pontual] - Para o casamento do dia 20/04, reservar 30 pães separados.  → regra de um caso só: vira assombração nas próximas sessões
+  linha 175: [pontual] - O cliente do Bar do Zé paga na entrega.  → regra de um caso só: vira assombração nas próximas sessões
+  linha 176: [pontual] - Na semana do Natal de 2025, o frete do norte foi R$ 25.  → regra de um caso só: vira assombração nas próximas sessões
+18 suspeitos. Corrija antes de seguir.

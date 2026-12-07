@@ -1,0 +1,411 @@
+{
+  "slug": "camadas",
+  "num": 1,
+  "menu": "Camadas",
+  "titulo": "O que o agente lê, e quando",
+  "titulo_curto": "Camadas",
+  "minutos": 15,
+  "lead": "Antes do seu primeiro pedido, o Claude Code já leu uma pilha de texto: instruções, memória, nomes de ferramentas. Depois, cada arquivo aberto e cada resposta somam na mesma janela. Quem sabe o que entra e quando consegue cortar o que sobra: a resposta melhora e a sessão rende mais.",
+  "objetivo": "medir o que entra em toda sessão e o que entra só sob demanda, no kit e no seu projeto, e anotar os números.",
+  "competencias": [
+    "ler-a-janela",
+    "separar-sempre-de-sob-demanda",
+    "medir-com-context"
+  ],
+  "pecas": [
+    "raiz",
+    "pasta",
+    "rules",
+    "memoria",
+    "janela",
+    "subagentes",
+    "garimpo",
+    "conversa",
+    "inventario"
+  ],
+  "aprende": [
+    {
+      "t": "As cinco camadas e quando cada uma entra"
+    },
+    {
+      "t": "Por que o que entra sempre é o que mais vale cortar"
+    },
+    {
+      "t": "Medir com o /context e com o medir.py do kit"
+    }
+  ],
+  "hero_alt": "Cinco placas de vidro empilhadas em camadas, cada uma com um brilho diferente.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "A vida de uma sessão",
+      "sub": "Clique em Próximo passo e veja a janela encher.",
+      "nos": [
+        {
+          "id": "abre",
+          "titulo": "Abre",
+          "sub": "claude",
+          "icone": "play",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Você abre o Claude Code numa pasta. Nada foi pedido ainda."
+        },
+        {
+          "id": "sempre",
+          "titulo": "Sempre",
+          "sub": "antes do pedido",
+          "icone": "camadas",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "Entra antes do 1º pedido: o CLAUDE.md da pasta (e os de cima), as rules sem <code>paths</code>, a memória automática, os nomes das ferramentas MCP e as descrições das skills."
+        },
+        {
+          "id": "pedido",
+          "titulo": "Pedido",
+          "sub": "você escreve",
+          "icone": "chat",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "O seu pedido entra na conversa, que é a camada que mais cresce."
+        },
+        {
+          "id": "le",
+          "titulo": "Lê arquivos",
+          "sub": "e roda comandos",
+          "icone": "lupa",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "Cada arquivo lido e cada saída de comando entram na janela e ficam lá."
+        },
+        {
+          "id": "demanda",
+          "titulo": "Sob demanda",
+          "sub": "pasta e caminho",
+          "icone": "lista",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Ao mexer num arquivo, entram o CLAUDE.md daquela subpasta e as rules cujo <code>paths</code> casa com ele."
+        },
+        {
+          "id": "cheia",
+          "titulo": "Cheia?",
+          "sub": "a janela",
+          "icone": "alvo",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "Quando a conversa ocupa quase tudo, o Claude Code compacta sozinho. Você também pode compactar antes, com <code>/compact</code>."
+        },
+        {
+          "id": "compacta",
+          "titulo": "Compacta",
+          "sub": "/compact",
+          "icone": "fila",
+          "col": 1,
+          "lin": 3,
+          "detalhe": "A conversa vira um resumo. O CLAUDE.md da raiz e a memória automática voltam do disco; rules com <code>paths</code> e CLAUDE.md de pasta voltam só quando servirem de novo."
+        },
+        {
+          "id": "segue",
+          "titulo": "Segue",
+          "sub": "próximo pedido",
+          "icone": "seta",
+          "col": 2,
+          "lin": 3,
+          "detalhe": "A sessão continua, com o que sobrou na janela."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "abre",
+          "para": "sempre"
+        },
+        {
+          "de": "sempre",
+          "para": "pedido"
+        },
+        {
+          "de": "pedido",
+          "para": "le"
+        },
+        {
+          "de": "le",
+          "para": "demanda",
+          "rot": "casa"
+        },
+        {
+          "de": "demanda",
+          "para": "cheia"
+        },
+        {
+          "de": "cheia",
+          "para": "compacta",
+          "rot": "sim"
+        },
+        {
+          "de": "cheia",
+          "para": "segue",
+          "rot": "não"
+        },
+        {
+          "de": "compacta",
+          "para": "segue"
+        },
+        {
+          "de": "segue",
+          "para": "pedido",
+          "rot": "de novo",
+          "volta": "dir"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "abre",
+            "sempre"
+          ],
+          "ligar": [
+            "abre>sempre"
+          ],
+          "titulo": "A janela já começa ocupada.",
+          "texto": "Antes de você digitar, entram as camadas que vêm <b>sempre</b>. Cada linha do CLAUDE.md da raiz paga esse preço em toda sessão."
+        },
+        {
+          "acende": [
+            "pedido",
+            "le",
+            "demanda"
+          ],
+          "ligar": [
+            "sempre>pedido",
+            "pedido>le",
+            "le>demanda"
+          ],
+          "titulo": "O trabalho enche a janela.",
+          "texto": "Pedido, arquivos lidos, saídas de comando. Se o arquivo casa com uma rule ou está numa pasta com CLAUDE.md, essa instrução entra junto."
+        },
+        {
+          "acende": [
+            "cheia",
+            "compacta"
+          ],
+          "ligar": [
+            "demanda>cheia",
+            "cheia>compacta"
+          ],
+          "titulo": "Cheia, vira resumo.",
+          "texto": "A compactação troca a conversa por um resumo. O que é de toda sessão volta do disco; o resto volta quando servir."
+        },
+        {
+          "acende": [
+            "segue",
+            "pedido"
+          ],
+          "ligar": [
+            "compacta>segue",
+            "cheia>segue",
+            "segue>pedido"
+          ],
+          "titulo": "E o ciclo recomeça.",
+          "texto": "Cada volta deixa sobra. Por isso as aulas seguintes cortam do que entra sempre e tiram da janela o que pode ficar fora."
+        }
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "As cinco camadas",
+      "sub": "Da mais cara (entra sempre) à que você controla a cada pedido.",
+      "passos": [
+        {
+          "titulo": "Sempre",
+          "sub": "toda sessão",
+          "texto": [
+            "CLAUDE.md da pasta onde a sessão abre e das pastas acima, rules sem <code>paths</code>, as primeiras 200 linhas (ou 25 KB) do <code>MEMORY.md</code> da memória automática, nomes das ferramentas MCP e a descrição de cada skill.",
+            "É a camada que mais vale enxugar: ela se repete em toda conversa."
+          ]
+        },
+        {
+          "titulo": "Ao entrar",
+          "sub": "pasta e caminho",
+          "texto": [
+            "CLAUDE.md de subpasta entra quando o Claude lê ou edita algo naquela pasta. Rule com <code>paths</code> entra quando ele mexe num arquivo que casa com o padrão.",
+            "Custa só quando serve."
+          ]
+        },
+        {
+          "titulo": "Quando usa",
+          "sub": "skills",
+          "texto": [
+            "Da skill, só a descrição fica na janela desde o início. O corpo entra quando ela é usada."
+          ]
+        },
+        {
+          "titulo": "Por gatilho",
+          "sub": "hooks",
+          "texto": [
+            "Hooks são programas que rodam fora do modelo, em eventos como o começo da sessão. Rodar não gasta janela; mas o que o hook devolve como contexto entra nela. A aula 7 usa isso de propósito."
+          ]
+        },
+        {
+          "titulo": "Conversa",
+          "sub": "só cresce",
+          "texto": [
+            "Pedidos, respostas, arquivos lidos, saídas de comando. É a parte que mais cresce e a que você controla com <code>/clear</code>, <code>/compact</code> e subagentes."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Medir no kit",
+      "sub": "O kit traz uma loja de exemplo com um CLAUDE.md inchado. O medir.py só lê a pasta: não chama modelo.",
+      "blocos": [
+        {
+          "rot": "Terminal · baixar o kit e medir",
+          "icone": "terminal",
+          "conteudo": "@@bloco:a1a-baixar@@"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "@@saida:a1a-baixar@@<p>Tudo cabe na camada <b>sempre</b>: são 225 linhas que entram em toda sessão, e nada fica sob demanda. Os tokens são estimativa (caracteres ÷ 4); o número exato é o do <code>/context</code>.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Medir no seu projeto",
+      "sub": "Dentro do Claude Code, o /context mostra a janela por categoria, com sugestões, e diz quais CLAUDE.md e memórias entraram.",
+      "blocos": [
+        {
+          "rot": "No Claude Code · a janela agora",
+          "icone": "chat",
+          "conteudo": "/context"
+        },
+        {
+          "rot": "Terminal · o que o seu projeto carrega",
+          "icone": "terminal",
+          "conteudo": "cd ~/caminho/do/seu/projeto\npython3 ~/formacao-competencia-contexto-kit/ferramentas/medir.py ."
+        }
+      ]
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Prática: os seus números",
+      "sub": "Guarde as respostas num arquivo MEDICOES.md: as próximas aulas comparam com ele.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · Medir a loja",
+          "min": "5 min",
+          "texto": "Rode o bloco <b>baixar o kit e medir</b>.",
+          "pronto": "a saída mostra <code>CLAUDE.md 225 linhas</code> na camada SEMPRE e a seção SOB DEMANDA vazia."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · A sua janela vazia",
+          "min": "5 min",
+          "texto": "Abra o Claude Code no seu projeto, sem pedir nada, e rode <code>/context</code>. Anote no MEDICOES.md a data, o total usado e as três categorias maiores.",
+          "pronto": "o MEDICOES.md tem a data, o total e três categorias com número."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · Sempre × sob demanda no seu projeto",
+          "min": "5 min",
+          "texto": "Rode o <code>medir.py</code> na pasta do seu projeto e copie as duas seções para o MEDICOES.md.",
+          "pronto": "o MEDICOES.md tem o \"total sempre\" do seu projeto e a lista do que é sob demanda (mesmo que seja \"nada\")."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste o que aprendeu",
+      "sub": "A explicação aparece depois da sua resposta.",
+      "perguntas": [
+        {
+          "p": "Qual camada vale mais a pena enxugar primeiro?",
+          "opcoes": [
+            "A conversa, porque é a camada que mais cresce durante a sessão inteira",
+            "A que entra sempre, porque se repete em toda sessão",
+            "As skills, porque o corpo delas é longo",
+            "Os hooks, porque rodam a cada evento"
+          ],
+          "certa": 1,
+          "explica": "O que entra sempre é pago em toda conversa, antes do primeiro pedido. A conversa cresce, mas você a controla a cada sessão com /clear e /compact.",
+          "ref": "passos"
+        },
+        {
+          "p": "Uma rule com o campo <code>paths</code> entra na janela quando…",
+          "opcoes": [
+            "a sessão abre",
+            "você digita o nome dela",
+            "o Claude mexe num arquivo que casa com o padrão",
+            "a janela fica cheia e o Claude Code compacta a conversa sozinho"
+          ],
+          "certa": 2,
+          "explica": "Rule com paths é sob demanda: só entra quando o Claude lê ou edita um arquivo que casa. Sem paths, ela entraria sempre.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Depois de uma compactação, o que volta do disco na hora?",
+          "opcoes": [
+            "O CLAUDE.md da raiz e a memória automática",
+            "Todos os arquivos que o Claude leu na sessão",
+            "As rules com paths e os CLAUDE.md de pasta",
+            "Nada: só fica o resumo"
+          ],
+          "certa": 0,
+          "explica": "Raiz e memória automática são reinjetadas. Rules com paths e CLAUDE.md de pasta voltam só quando servirem de novo.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "O hook gasta janela?",
+          "opcoes": [
+            "Sim, o código dele entra inteiro na janela",
+            "Não, nunca, em nenhum caso",
+            "Só quando você chama pelo nome",
+            "Rodar não gasta; o que ele devolve como contexto entra na janela"
+          ],
+          "certa": 3,
+          "explica": "O hook roda fora do modelo. Mas se ele devolve texto como contexto (a aula 7 faz isso), esse texto entra. O erro comum é achar que hook é sempre \"de graça\".",
+          "ref": "passos"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Sempre",
+          "texto": "CLAUDE.md da raiz, rules sem paths, memória automática, nomes de MCP e descrições de skills."
+        },
+        {
+          "t": "Sob demanda",
+          "texto": "CLAUDE.md de pasta e rules com paths entram só quando servem."
+        },
+        {
+          "t": "Medir",
+          "texto": "<code>/context</code> na sessão; <code>medir.py</code> na pasta. Os números vão para o MEDICOES.md."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Documentação: explorar a janela de contexto",
+          "href": "https://code.claude.com/docs/en/context-window"
+        },
+        {
+          "t": "Documentação: como o Claude lembra do projeto (CLAUDE.md e memória)",
+          "href": "https://code.claude.com/docs/en/memory"
+        }
+      ]
+    }
+  ]
+}

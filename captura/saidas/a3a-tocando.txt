@@ -1,0 +1,17 @@
+Projeto: loja
+SEMPRE (entra em toda sessão, antes do 1º pedido):
+  CLAUDE.md                            18 linhas  ≈  222 tokens   raiz
+  total sempre: ≈222 tokens
+SOB DEMANDA (só quando o Claude mexe no lugar certo):
+  api/CLAUDE.md                         4 linhas  ≈   43 tokens   ao mexer em api/
+  .claude/rules/api.md                 12 linhas  ≈  111 tokens   paths: api/**/*.py
+  .claude/rules/docs.md                10 linhas  ≈   64 tokens   paths: docs/**/*.md
+  .claude/rules/estoque.md             10 linhas  ≈   54 tokens   paths: app/estoque.py, app/pedidos.py
+  .claude/rules/testes.md              10 linhas  ≈   60 tokens   paths: tests/**/*.py
+MEXENDO EM api/rotas.py, entra também:
+  api/CLAUDE.md
+  .claude/rules/api.md
+Tokens ≈ caracteres ÷ 4 (estimativa). O número exato: /context dentro da sessão.
+MEXENDO EM app/frete.py, entra também:
+  (nada a mais)
+Tokens ≈ caracteres ÷ 4 (estimativa). O número exato: /context dentro da sessão.

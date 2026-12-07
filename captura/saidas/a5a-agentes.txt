@@ -1,0 +1,3 @@
+revisor.md: name=revisor · tools=Read, Grep, Glob · model=inherit · edita arquivos: não
+simplificador.md: name=simplificador · tools=Read, Edit, Bash, Grep, Glob · model=inherit · edita arquivos: sim
+2 subagente(s), 0 erro(s).

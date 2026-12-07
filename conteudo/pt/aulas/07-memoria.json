@@ -1,0 +1,397 @@
+{
+  "slug": "memoria",
+  "num": 7,
+  "menu": "Memória",
+  "titulo": "Memória mínima que entra sozinha",
+  "titulo_curto": "Memória mínima",
+  "minutos": 15,
+  "lead": "Toda sessão nova começa sem saber quem você é, o que já foi decidido e qual é o próximo passo. Escrever \"leia o arquivo tal\" no CLAUDE.md é um pedido que o modelo pode pular. Um hook não pula: ele injeta um resumo curto no começo de toda sessão e protege o essencial quando a conversa é compactada.",
+  "objetivo": "ligar o hook que injeta o PRIME.md da loja no começo da sessão e na compactação, e conferir que o resumo cabe em menos de 200 tokens.",
+  "competencias": [
+    "projetar-memoria-minima",
+    "injetar-com-hook",
+    "proteger-na-compactacao"
+  ],
+  "pecas": [
+    "memoria",
+    "garimpo",
+    "janela"
+  ],
+  "aprende": [
+    {
+      "t": "A memória automática do Claude Code e onde ela para"
+    },
+    {
+      "t": "Três arquivos: PRIME, identidade e contexto"
+    },
+    {
+      "t": "Hook SessionStart e PreCompact, testados sem abrir o Claude"
+    }
+  ],
+  "hero_alt": "Uma caixa de fichário aberta com poucos cartões; um deles puxado para cima, em destaque.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "O caminho da memória",
+      "sub": "Clique em Próximo passo.",
+      "nos": [
+        {
+          "id": "inicio",
+          "titulo": "Sessão abre",
+          "sub": "SessionStart",
+          "icone": "play",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "O evento SessionStart dispara ao abrir, retomar, depois de <code>/clear</code> e depois de uma compactação."
+        },
+        {
+          "id": "hook",
+          "titulo": "Hook",
+          "sub": "prime.py",
+          "icone": "chip",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "O hook lê <code>.memory/PRIME.md</code> e devolve o texto no campo <code>additionalContext</code>."
+        },
+        {
+          "id": "janela",
+          "titulo": "Janela",
+          "sub": "com o PRIME",
+          "icone": "camadas",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "O resumo entra antes do primeiro pedido: quem, agora, próximo passo, decisões."
+        },
+        {
+          "id": "trabalho",
+          "titulo": "Trabalho",
+          "sub": "a tarefa",
+          "icone": "terminal",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "A sessão trabalha normalmente."
+        },
+        {
+          "id": "cheia",
+          "titulo": "Cheia?",
+          "sub": "compacta",
+          "icone": "alvo",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Se a conversa vai ser compactada, dispara o PreCompact antes."
+        },
+        {
+          "id": "pre",
+          "titulo": "PreCompact",
+          "sub": "guia o resumo",
+          "icone": "fila",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "O que o hook imprime vira instrução para o resumo: \"mantenha as decisões e o próximo passo\"."
+        },
+        {
+          "id": "fim",
+          "titulo": "Fim",
+          "sub": "atualiza",
+          "icone": "caneta",
+          "col": 3,
+          "lin": 3,
+          "detalhe": "No fim da tarefa, atualize o <code>contexto.md</code> e a linha \"Agora:\" do PRIME. O que o garimpo achou também pode entrar aqui."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "inicio",
+          "para": "hook"
+        },
+        {
+          "de": "hook",
+          "para": "janela",
+          "rot": "injeta"
+        },
+        {
+          "de": "janela",
+          "para": "trabalho"
+        },
+        {
+          "de": "trabalho",
+          "para": "cheia"
+        },
+        {
+          "de": "cheia",
+          "para": "pre",
+          "rot": "sim"
+        },
+        {
+          "de": "pre",
+          "para": "inicio",
+          "rot": "volta",
+          "volta": "esq"
+        },
+        {
+          "de": "trabalho",
+          "para": "fim",
+          "rot": "pronto"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "inicio",
+            "hook",
+            "janela"
+          ],
+          "ligar": [
+            "inicio>hook",
+            "hook>janela"
+          ],
+          "titulo": "Entra sozinho.",
+          "texto": "O hook roda em todo começo de sessão e põe o PRIME na janela. Não depende de o modelo lembrar de ler."
+        },
+        {
+          "acende": [
+            "trabalho",
+            "cheia",
+            "pre"
+          ],
+          "ligar": [
+            "janela>trabalho",
+            "trabalho>cheia",
+            "cheia>pre"
+          ],
+          "titulo": "Na compactação, guia o resumo.",
+          "texto": "O PreCompact diz ao resumo o que não pode perder."
+        },
+        {
+          "acende": [
+            "pre",
+            "inicio",
+            "hook"
+          ],
+          "ligar": [
+            "pre>inicio",
+            "inicio>hook"
+          ],
+          "titulo": "E volta depois.",
+          "texto": "Depois da compactação, o SessionStart dispara de novo (origem <code>compact</code>) e o PRIME entra outra vez."
+        },
+        {
+          "acende": [
+            "trabalho",
+            "fim"
+          ],
+          "ligar": [
+            "trabalho>fim"
+          ],
+          "titulo": "Você mantém o PRIME vivo.",
+          "texto": "Um resumo velho engana mais que nenhum. No fim de cada tarefa, a linha \"Agora:\" muda."
+        }
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "O que já existe e o que você soma",
+      "sub": "Memória é contexto, não trava: quanto mais curta e concreta, mais ela é seguida.",
+      "passos": [
+        {
+          "titulo": "Memória automática",
+          "sub": "do Claude Code",
+          "texto": [
+            "Quando ligada, o Claude anota o que aprende em <code>MEMORY.md</code>, por repositório. Entram no começo da sessão as primeiras 200 linhas ou 25 KB; os arquivos de tema ele lê quando precisa."
+          ]
+        },
+        {
+          "titulo": "Três arquivos",
+          "sub": "a sua",
+          "texto": [
+            "<code>PRIME.md</code>: o resumo que entra sempre, menos de 200 tokens. <code>identidade.md</code> e <code>contexto.md</code>: o detalhe, lido só quando a tarefa pede.",
+            "Só acrescente; quando algo muda, a linha velha sai do PRIME e o porquê fica no contexto."
+          ]
+        },
+        {
+          "titulo": "Pedido × hook",
+          "sub": "por que hook",
+          "texto": [
+            "\"Leia o PRIME ao começar\" no CLAUDE.md é pedido. O hook é garantido: roda em todo SessionStart. Use os dois: o hook injeta, uma linha no CLAUDE.md diz quando atualizar."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Os arquivos da tag aula7",
+      "sub": "O resumo, o hook e onde ele é ligado.",
+      "blocos": [
+        {
+          "rot": "Arquivo · loja/.memory/PRIME.md (tag aula7)",
+          "icone": "arquivo",
+          "conteudo": "# PRIME · Loja da Padaria Bom Grão\nQuem: Bia, que mantém a loja online da padaria com mais uma pessoa. Prefere mudança pequena e resposta curta.\nAgora: frete grátis corrigido (vale a partir de 150, inclusive). Próximo passo: cupom de desconto, ainda sem regra definida.\nDecisões que valem: testes com unittest; o .env não se lê.\nMais detalhe em .memory/contexto.md: leia só se a tarefa pedir."
+        },
+        {
+          "rot": "Arquivo · loja/.claude/settings.json (tag aula7)",
+          "icone": "arquivo",
+          "conteudo": "{\n  \"permissions\": {\n    \"deny\": [\n      \"Read(./.env)\",\n      \"Read(./.env.*)\"\n    ]\n  },\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"python3 \\\"$CLAUDE_PROJECT_DIR/.claude/hooks/prime.py\\\"\" }\n        ]\n      }\n    ],\n    \"PreCompact\": [\n      {\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"python3 \\\"$CLAUDE_PROJECT_DIR/.claude/hooks/prime.py\\\"\" }\n        ]\n      }\n    ]\n  }\n}"
+        },
+        {
+          "rot": "Arquivo · loja/.claude/hooks/prime.py (tag aula7)",
+          "icone": "arquivo",
+          "conteudo": "#!/usr/bin/env python3\n\"\"\"Hook de memória mínima: injeta .memory/PRIME.md no começo da sessão e protege o resumo na compactação.\n\nLigado em .claude/settings.json nos eventos SessionStart e PreCompact. Lê do stdin o JSON que o\nClaude Code manda (campo hook_event_name) e responde:\n  SessionStart → JSON com hookSpecificOutput.additionalContext = o PRIME (entra no contexto do Claude)\n  PreCompact   → texto simples: vira instrução para o resumo da compactação\nTeste sem abrir o Claude: echo '{\"hook_event_name\":\"SessionStart\",\"source\":\"startup\"}' | python3 .claude/hooks/prime.py\n\"\"\"\nimport json\nimport os\nimport sys\nfrom pathlib import Path\n\nprojeto = Path(os.environ.get(\"CLAUDE_PROJECT_DIR\") or Path(__file__).resolve().parents[2])\nprime = projeto / \".memory\" / \"PRIME.md\"\ntry:\n    evento = json.load(sys.stdin).get(\"hook_event_name\", \"\")\nexcept ValueError:\n    evento = \"\"\nif not prime.exists():\n    sys.exit(0)  # sem memória, o hook não atrapalha a sessão\ntexto = prime.read_text(encoding=\"utf-8\").strip()\nif evento == \"SessionStart\":\n    print(json.dumps({\"hookSpecificOutput\": {\"hookEventName\": \"SessionStart\", \"additionalContext\": texto}}, ensure_ascii=False))\nelif evento == \"PreCompact\":\n    print(\"Ao resumir esta conversa, mantenha as decisões e o próximo passo. Memória do projeto:\\n\" + texto)"
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Testar o hook sem abrir o Claude",
+      "sub": "O Claude Code manda um JSON no stdin do hook. Você manda o mesmo com echo.",
+      "blocos": [
+        {
+          "rot": "Terminal · o começo da sessão",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-contexto-kit && git checkout -q aula7\ncd loja && echo '{\"hook_event_name\":\"SessionStart\",\"source\":\"startup\"}' | python3 .claude/hooks/prime.py"
+        },
+        {
+          "rot": "Terminal · a compactação",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-contexto-kit && git checkout -q aula7\ncd loja && echo '{\"hook_event_name\":\"PreCompact\",\"trigger\":\"manual\"}' | python3 .claude/hooks/prime.py"
+        },
+        {
+          "rot": "Terminal · quanto o PRIME custa",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-contexto-kit && git checkout -q aula7\npython3 ferramentas/medir.py loja | head -5"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "SessionStart (07/12/2026)",
+            "html": "<pre>{\"hookSpecificOutput\": {\"hookEventName\": \"SessionStart\", \"additionalContext\": \"# PRIME · Loja da Padaria Bom Grão\\nQuem: Bia, que mantém a loja online da padaria com mais uma pessoa. Prefere mudança pequena e resposta curta.\\nAgora: frete grátis corrigido (vale a partir de 150, inclusive). Próximo passo: cupom de desconto, ainda sem regra definida.\\nDecisões que valem: testes com unittest; o .env não se lê.\\nMais detalhe em .memory/contexto.md: leia só se a tarefa pedir.\"}}</pre>"
+          },
+          {
+            "rot": "PreCompact (07/12/2026)",
+            "html": "<pre>Ao resumir esta conversa, mantenha as decisões e o próximo passo. Memória do projeto:\n# PRIME · Loja da Padaria Bom Grão\nQuem: Bia, que mantém a loja online da padaria com mais uma pessoa. Prefere mudança pequena e resposta curta.\nAgora: frete grátis corrigido (vale a partir de 150, inclusive). Próximo passo: cupom de desconto, ainda sem regra definida.\nDecisões que valem: testes com unittest; o .env não se lê.\nMais detalhe em .memory/contexto.md: leia só se a tarefa pedir.</pre>"
+          },
+          {
+            "rot": "medir (07/12/2026)",
+            "html": "<pre>Projeto: loja\nSEMPRE (entra em toda sessão, antes do 1º pedido):\n  CLAUDE.md                            23 linhas  ≈  291 tokens   raiz\n  .memory/PRIME.md                      5 linhas  ≈   98 tokens   hook SessionStart\n  total sempre: ≈389 tokens</pre><p>O PRIME entra sempre, por hook, com ≈98 tokens (estimativa).</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Prática: a memória mínima",
+      "sub": "Faça na ordem.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · O hook responde",
+          "min": "5 min",
+          "texto": "Rode os três blocos desta aula.",
+          "pronto": "a saída do SessionStart é um JSON com <code>\"additionalContext\": \"# PRIME</code>, e o medir mostra <code>.memory/PRIME.md</code> na camada SEMPRE."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · Uma sessão que já sabe",
+          "min": "5 min",
+          "texto": "Na tag aula7, abra o Claude Code em <code>loja/</code> e pergunte: \"Sem ler arquivos: quem mantém esta loja e qual é o próximo passo?\"",
+          "pronto": "a resposta cita a Bia e o cupom de desconto."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · O PRIME do seu projeto",
+          "min": "15 min",
+          "texto": "No seu projeto, copie <code>.memory/</code>, <code>.claude/hooks/prime.py</code> e o bloco <code>hooks</code> do settings.json da loja, e escreva o seu PRIME.",
+          "pronto": "o <code>medir.py</code> do seu projeto mostra o PRIME na camada SEMPRE com menos de 200 tokens, e o echo do SessionStart devolve o JSON."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste o que aprendeu",
+      "sub": "A explicação aparece depois da sua resposta.",
+      "perguntas": [
+        {
+          "p": "Por que usar um hook em vez de \"leia o PRIME.md ao começar\" no CLAUDE.md?",
+          "opcoes": [
+            "Porque o hook é mais rápido de escrever",
+            "Porque o CLAUDE.md não aceita nomes de arquivo",
+            "Porque o hook roda em todo começo de sessão; a frase é um pedido que pode ser pulado",
+            "Porque o hook não gasta nada da janela"
+          ],
+          "certa": 2,
+          "explica": "CLAUDE.md é contexto, não obrigação. O hook é garantido. E ele gasta janela, sim: o PRIME entra nela.",
+          "ref": "passos"
+        },
+        {
+          "p": "O que o PreCompact faz com o que o hook imprime?",
+          "opcoes": [
+            "Usa como instrução para o resumo da compactação",
+            "Cancela a compactação",
+            "Grava o texto no MEMORY.md da memória automática do repositório",
+            "Mostra só para você, na tela"
+          ],
+          "certa": 0,
+          "explica": "No PreCompact, a saída do hook guia o resumo. É assim que as decisões e o próximo passo sobrevivem.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Qual é o tamanho certo do PRIME?",
+          "opcoes": [
+            "O maior possível, para a sessão já começar sabendo tudo do projeto",
+            "Igual ao CLAUDE.md",
+            "Tanto faz, porque entra só uma vez",
+            "Curto, menos de 200 tokens: o detalhe fica em contexto.md"
+          ],
+          "certa": 3,
+          "explica": "Ele entra em toda sessão, como a raiz. O detalhe fica nos arquivos lidos só quando a tarefa pede.",
+          "ref": "passos"
+        },
+        {
+          "p": "Depois de uma compactação, o PRIME volta à janela porque…",
+          "opcoes": [
+            "o resumo copia tudo",
+            "o SessionStart dispara de novo, com origem compact",
+            "o Claude relê a pasta .memory sozinho",
+            "o MEMORY.md aponta para ele"
+          ],
+          "certa": 1,
+          "explica": "O SessionStart também dispara depois da compactação, e o hook injeta o PRIME de novo.",
+          "ref": "fluxo"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Três arquivos",
+          "texto": "PRIME curto que entra sempre; identidade e contexto lidos quando a tarefa pede."
+        },
+        {
+          "t": "Dois eventos",
+          "texto": "SessionStart injeta; PreCompact guia o resumo."
+        },
+        {
+          "t": "Manutenção",
+          "texto": "No fim de cada tarefa, a linha \"Agora:\" muda."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Documentação: hooks (SessionStart, PreCompact)",
+          "href": "https://code.claude.com/docs/en/hooks"
+        },
+        {
+          "t": "Documentação: memória automática",
+          "href": "https://code.claude.com/docs/en/memory"
+        }
+      ]
+    }
+  ]
+}

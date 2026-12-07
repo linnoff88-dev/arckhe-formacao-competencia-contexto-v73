@@ -1,0 +1,6 @@
+sessão 3f2a9c10 · /home/bia/loja
+  2026-10-02 14:01  Claude: Hoje o código dá frete grátis quando o subtotal passa de 150.
+  2026-10-02 14:02  você : Decidimos com a dona: o frete grátis vale a partir de R$ 150 inclusive. Pedido de exatamente 150 também não paga frete.
+  2026-10-02 14:02  Claude: Anotado: frete grátis a partir de 150, inclusive. Quer que eu mude o código agora?
+  2026-10-02 14:03  você : Agora não, depois. Vamos olhar o estoque.
+4 fala(s) mostradas · 1 linha(s) de ferramenta omitidas.

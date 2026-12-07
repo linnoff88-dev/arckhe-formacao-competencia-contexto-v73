@@ -1,0 +1,371 @@
+{
+  "slug": "subagentes",
+  "num": 5,
+  "menu": "Subagentes",
+  "titulo": "Delegar sem encher a sua janela",
+  "titulo_curto": "Subagentes",
+  "minutos": 15,
+  "lead": "Ler vinte arquivos para achar uma função enche a janela de coisa que você não vai usar de novo. Um subagente faz essa leitura numa janela própria e devolve só o resumo. E quem escreveu o código tende a aprovar o próprio código: um revisor de janela limpa vê o que a sessão principal não vê.",
+  "objetivo": "conferir os subagentes revisor e simplificador da loja e usar dois dos quatro padrões de delegação no Claude Code.",
+  "competencias": [
+    "decidir-quando-delegar",
+    "escrever-subagente",
+    "diferenciar-subagente-de-time"
+  ],
+  "pecas": [
+    "subagentes",
+    "janela"
+  ],
+  "aprende": [
+    {
+      "t": "Os quatro padrões: revisão, explorar antes de agir, verificação em paralelo e simplificador"
+    },
+    {
+      "t": "Como escrever um subagente em .claude/agents/"
+    },
+    {
+      "t": "Subagente × time de agentes, e o que cada um custa"
+    }
+  ],
+  "hero_alt": "Um homem entrega uma pasta a três robôs humanoides de visor preto, cada um com uma lupa.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Fazer aqui ou delegar?",
+      "sub": "Clique em Próximo passo.",
+      "nos": [
+        {
+          "id": "tarefa",
+          "titulo": "Tarefa",
+          "sub": "na sessão",
+          "icone": "chat",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Algo que você pediu ao Claude."
+        },
+        {
+          "id": "muito",
+          "titulo": "Lê muito?",
+          "sub": "e usa pouco",
+          "icone": "alvo",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "Vai ler muitos arquivos ou logs que você não vai consultar de novo?"
+        },
+        {
+          "id": "aqui",
+          "titulo": "Aqui",
+          "sub": "na janela",
+          "icone": "camadas",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "Tarefa curta e central: faça na sessão principal."
+        },
+        {
+          "id": "sub",
+          "titulo": "Subagente",
+          "sub": "janela própria",
+          "icone": "robo",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Começa com a janela limpa: não vê a sua conversa. Recebe só a mensagem com a tarefa que o Claude escreve para ele."
+        },
+        {
+          "id": "resumo",
+          "titulo": "Resumo",
+          "sub": "volta",
+          "icone": "fila",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "Só o resumo volta para a sua janela. A leitura pesada fica lá."
+        },
+        {
+          "id": "revisa",
+          "titulo": "Revisa",
+          "sub": "janela limpa",
+          "icone": "lupa",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "Depois de escrever, um revisor que não viu a escrita confere. Se achar problema, volta para a tarefa."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "tarefa",
+          "para": "muito"
+        },
+        {
+          "de": "muito",
+          "para": "aqui",
+          "rot": "não"
+        },
+        {
+          "de": "muito",
+          "para": "sub",
+          "rot": "sim"
+        },
+        {
+          "de": "sub",
+          "para": "resumo"
+        },
+        {
+          "de": "aqui",
+          "para": "resumo",
+          "rot": "pronto"
+        },
+        {
+          "de": "resumo",
+          "para": "revisa",
+          "volta": "baixo"
+        },
+        {
+          "de": "revisa",
+          "para": "tarefa",
+          "rot": "achou"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "tarefa",
+            "muito",
+            "aqui"
+          ],
+          "ligar": [
+            "tarefa>muito",
+            "muito>aqui"
+          ],
+          "titulo": "Curta e central: aqui.",
+          "texto": "Delegar tem custo: o subagente começa do zero e precisa de uma boa mensagem."
+        },
+        {
+          "acende": [
+            "muito",
+            "sub",
+            "resumo"
+          ],
+          "ligar": [
+            "muito>sub",
+            "sub>resumo"
+          ],
+          "titulo": "Lê muito: delega.",
+          "texto": "O subagente lê na janela dele e devolve o resumo. Ele também consome o seu plano: economiza janela, não uso."
+        },
+        {
+          "acende": [
+            "resumo",
+            "revisa",
+            "tarefa"
+          ],
+          "ligar": [
+            "resumo>revisa",
+            "revisa>tarefa"
+          ],
+          "titulo": "Escreveu: outro revisa.",
+          "texto": "O revisor de janela limpa não carrega o raciocínio de quem escreveu. Se achar problema, volta para a tarefa."
+        }
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Os quatro padrões",
+      "sub": "Os prompts estão no kit, em prompts/subagentes.md.",
+      "passos": [
+        {
+          "titulo": "Revisão",
+          "sub": "olhos frescos",
+          "texto": [
+            "Escreva na sessão principal; revise com um subagente que só lê. Peça achados com arquivo, linha e uma entrada que quebra."
+          ]
+        },
+        {
+          "titulo": "Explorar e agir",
+          "sub": "mapa primeiro",
+          "texto": [
+            "Subagentes Explore mapeiam onde a mudança entra; a sessão principal faz só a mudança, sem reler o projeto.",
+            "O Explore não edita (não tem Edit nem Write) e começa sem o seu CLAUDE.md: ponha na mensagem o que ele precisa saber."
+          ]
+        },
+        {
+          "titulo": "Em paralelo",
+          "sub": "um por raia",
+          "texto": [
+            "Um subagente por área ou por arquivo de teste, ao mesmo tempo. Se aparecer leitura de arquivo na sua janela, o trabalho não foi delegado: peça de novo, \"só subagentes\"."
+          ]
+        },
+        {
+          "titulo": "Simplificar",
+          "sub": "mesmo comportamento",
+          "texto": [
+            "Com a função pronta e os testes passando, um subagente tira o que sobra. Depois, peça a lista dos testes que rodaram, um por um: não aceite \"todos passaram\"."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Um subagente é um arquivo",
+      "sub": "Em .claude/agents/. name e description são obrigatórios; sem tools, ele herda todas as ferramentas.",
+      "blocos": [
+        {
+          "rot": "Arquivo · loja/.claude/agents/revisor.md (tag aula5)",
+          "icone": "arquivo",
+          "conteudo": "---\nname: revisor\ndescription: Revisa um arquivo que acabou de ser escrito, com olhos de quem não escreveu. Use depois de implementar algo e antes de dizer que terminou.\ntools: Read, Grep, Glob\nmodel: inherit\n---\n\nVocê revisa código que outra sessão escreveu. Você não viu como ele foi feito, e isso é o seu valor.\n\n1. Leia o arquivo pedido e as regras de `.claude/rules/` que valem para ele.\n2. Procure: erro de lógica, caso-limite (valor exatamente no limite, zero, negativo, vazio), erro não tratado, regra do projeto quebrada.\n3. Não corrija nada.\n\nDevolva no máximo 5 achados, cada um com: `arquivo:linha`, o problema em uma frase e uma entrada que quebra.\nSe não achar nada, escreva \"nenhum achado\". Não invente."
+        },
+        {
+          "rot": "Terminal · conferir os subagentes",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-contexto-kit && git checkout -q aula5\npython3 ferramentas/conferir_agentes.py loja"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>revisor.md: name=revisor · tools=Read, Grep, Glob · model=inherit · edita arquivos: não\nsimplificador.md: name=simplificador · tools=Read, Edit, Bash, Grep, Glob · model=inherit · edita arquivos: sim\n2 subagente(s), 0 erro(s).</pre><p>O revisor não pode editar: só lê. O simplificador edita e roda testes, por isso tem Edit e Bash.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Dois padrões para rodar agora",
+      "sub": "No Claude Code, aberto em ~/formacao-competencia-contexto-kit/loja, na tag aula5.",
+      "blocos": [
+        {
+          "rot": "Prompt · revisão com olhos frescos",
+          "icone": "chat",
+          "conteudo": "Use o subagente revisor para revisar app/frete.py. Foco nos casos-limite do frete grátis."
+        },
+        {
+          "rot": "Prompt · verificação em paralelo",
+          "icone": "chat",
+          "conteudo": "Em paralelo, um subagente por arquivo de teste (tests/test_frete.py e tests/test_pedidos.py): diga que cenários estão cobertos e que cenários importantes faltam.\nUse só subagentes: não leia esses arquivos nesta janela."
+        }
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "E o time de agentes?",
+      "paragrafos": [
+        "Subagentes devolvem o resultado para quem chamou e não falam entre si. No time de agentes (agent teams), cada colega é uma sessão com janela própria, eles dividem uma lista de tarefas e conversam direto. É experimental e vem desligado: liga com <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code>, só em sessão interativa. Comece pelo subagente; time só quando os colegas precisam conversar."
+      ]
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Prática: delegar",
+      "sub": "Faça na ordem.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · Conferir os subagentes",
+          "min": "5 min",
+          "texto": "Rode o bloco <b>conferir os subagentes</b>.",
+          "pronto": "a saída termina com <code>2 subagente(s), 0 erro(s).</code> e o revisor aparece com <code>edita arquivos: não</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · Revisão de janela limpa",
+          "min": "10 min",
+          "texto": "Na tag aula5, abra o Claude Code em <code>loja/</code> e cole o prompt da revisão.",
+          "pronto": "o resumo volta com achados no formato <code>arquivo:linha</code>, e a sua janela não mostra a leitura do arquivo."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · Um subagente seu",
+          "min": "10 min",
+          "texto": "No seu projeto, crie <code>.claude/agents/revisor.md</code> a partir do da loja e rode o <code>conferir_agentes.py</code> nele.",
+          "pronto": "o conferir sai com <code>0 erro(s)</code> e o seu revisor com <code>edita arquivos: não</code>."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste o que aprendeu",
+      "sub": "A explicação aparece depois da sua resposta.",
+      "perguntas": [
+        {
+          "p": "O que volta de um subagente para a sua janela?",
+          "opcoes": [
+            "Tudo o que ele leu",
+            "Só o resumo do resultado",
+            "Nada: ele grava o resultado num arquivo que você abre depois",
+            "A conversa inteira dele"
+          ],
+          "certa": 1,
+          "explica": "Ele trabalha numa janela própria e devolve o resumo. É por isso que delegar leitura pesada economiza a sua janela.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Você pediu ao Explore para conferir as regras do CLAUDE.md, e ele as ignorou. Provável motivo:",
+          "opcoes": [
+            "O Explore não lê arquivos .md",
+            "Faltou o campo paths no CLAUDE.md da raiz do projeto inteiro",
+            "O Explore começa sem o seu CLAUDE.md",
+            "O Explore só roda em projeto grande"
+          ],
+          "certa": 2,
+          "explica": "Explore e Plan começam sem os seus CLAUDE.md, para ficarem rápidos. Ponha na mensagem o que ele precisa saber, ou use um subagente seu, que carrega o CLAUDE.md.",
+          "ref": "passos"
+        },
+        {
+          "p": "Delegar a subagentes reduz o uso do seu plano?",
+          "opcoes": [
+            "Não necessariamente: eles também consomem o plano; o que economizam é a sua janela",
+            "Sim, subagente é de graça",
+            "Sim, porque rodam sempre num modelo menor",
+            "Não, e ainda enchem a sua janela"
+          ],
+          "certa": 0,
+          "explica": "Cada subagente faz as próprias chamadas, que contam no mesmo limite. O ganho é a janela principal limpa.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Por que pedir \"liste os testes um por um\" depois do simplificador?",
+          "opcoes": [
+            "Porque o Claude não sabe contar",
+            "Porque a lista é exigida pelo unittest",
+            "Porque subagente não roda testes",
+            "Para não aceitar um \"todos passaram\" sem prova"
+          ],
+          "certa": 3,
+          "explica": "Quem fez tende a se aprovar. A lista prova o que rodou e mostra se algum teste ficou de fora.",
+          "ref": "passos"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Quando delegar",
+          "texto": "Quando a tarefa lê muito e usa pouco; e sempre para revisar o que foi escrito."
+        },
+        {
+          "t": "Como",
+          "texto": "Arquivo em .claude/agents/ com name, description, tools e instruções."
+        },
+        {
+          "t": "Custo",
+          "texto": "Economiza janela, não uso do plano. Time de agentes é experimental e vem desligado."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Documentação: subagentes",
+          "href": "https://code.claude.com/docs/en/sub-agents"
+        },
+        {
+          "t": "Documentação: times de agentes",
+          "href": "https://code.claude.com/docs/en/agent-teams"
+        }
+      ]
+    }
+  ]
+}

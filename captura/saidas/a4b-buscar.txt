@@ -1,0 +1,7 @@
+/home/bia/loja       3f2a9c10  2026-10-02 14:01  você : Quero revisar a regra do frete grátis. Hoje é acima de 150?
+/home/bia/loja       3f2a9c10  2026-10-02 14:01  Claude: Hoje o código dá frete grátis quando o subtotal passa de 150.
+/home/bia/loja       3f2a9c10  2026-10-02 14:02  você : Decidimos com a dona: o frete grátis vale a partir de R$ 150 inclusive…
+/home/bia/loja       3f2a9c10  2026-10-02 14:02  Claude: Anotado: frete grátis a partir de 150, inclusive. Quer que eu mude o c…
+/home/bia/site       b7e0a3f4  2026-10-05 16:20  você : No site, coloca um aviso de frete grátis no topo.
+/home/bia/site       b7e0a3f4  2026-10-05 16:21  Claude: Coloquei o aviso: 'Frete grátis acima de R$ 150'.
+6 trecho(s) com "frete grátis" em 4 sessões.

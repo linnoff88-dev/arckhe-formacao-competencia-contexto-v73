@@ -1,0 +1,18 @@
+diff --git a/loja/app/frete.py b/loja/app/frete.py
+index 1efcdfa..e4ebde2 100644
+--- a/loja/app/frete.py
++++ b/loja/app/frete.py
+@@ -5,7 +5,7 @@ FRETE_GRATIS_A_PARTIR_DE = 150.0
+ 
+ 
+ def calcular(subtotal, regiao):
+-    if subtotal > FRETE_GRATIS_A_PARTIR_DE:
++    if subtotal >= FRETE_GRATIS_A_PARTIR_DE:
+         return 0.0
+     if regiao not in TABELA:
+         raise ValueError(f"região desconhecida: {regiao}")
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK

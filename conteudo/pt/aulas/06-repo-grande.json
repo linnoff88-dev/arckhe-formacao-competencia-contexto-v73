@@ -1,0 +1,392 @@
+{
+  "slug": "repo-grande",
+  "num": 6,
+  "menu": "Projeto",
+  "titulo": "Projeto grande: dizer onde olhar antes do que fazer",
+  "titulo_curto": "Projeto grande",
+  "minutos": 20,
+  "lead": "Num projeto pequeno, um pedido vago custa pouco. Num grande, \"conserta o bug do frete\" faz o Claude sair lendo pasta por pasta e encher a janela de ruído. O que resolve não é um prompt mais bonito: é escopo. Primeiro um inventário do projeto, depois pedidos que dizem o arquivo e a função.",
+  "objetivo": "gerar o inventário da loja, achar o teste que falha e corrigir o frete grátis com um pedido cirúrgico até os 8 testes passarem.",
+  "competencias": [
+    "fazer-inventario",
+    "pedir-com-escopo",
+    "conferir-com-teste"
+  ],
+  "pecas": [
+    "inventario",
+    "subagentes",
+    "conversa"
+  ],
+  "aprende": [
+    {
+      "t": "O inventário: o que o script conta e o que os subagentes leem"
+    },
+    {
+      "t": "Seis cartões de pedido com escopo"
+    },
+    {
+      "t": "Pedido cirúrgico e teste como prova"
+    }
+  ],
+  "hero_alt": "Um mapa grande aberto sobre uma mesa escura, com um único alfinete iluminado.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Do pedido vago ao cirúrgico",
+      "sub": "Clique em Próximo passo.",
+      "nos": [
+        {
+          "id": "chega",
+          "titulo": "Chegou",
+          "sub": "no projeto",
+          "icone": "pasta",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Projeto novo para você, ou grande demais para lembrar."
+        },
+        {
+          "id": "inv",
+          "titulo": "Inventário",
+          "sub": "uma vez",
+          "icone": "grafico",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "O script conta pastas, funções e testes; os subagentes escrevem o que cada pasta faz. Fica num arquivo, fora do CLAUDE.md."
+        },
+        {
+          "id": "sabe",
+          "titulo": "Sabe onde?",
+          "sub": "arquivo e função",
+          "icone": "alvo",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "Você sabe em que arquivo e função está o problema?"
+        },
+        {
+          "id": "recon",
+          "titulo": "Reconhecer",
+          "sub": "@INVENTARIO.md",
+          "icone": "lupa",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "Não sabe: pergunte com o inventário citado (<code>@INVENTARIO.md</code>) qual arquivo mexer, sem explorar o projeto."
+        },
+        {
+          "id": "cirurgico",
+          "titulo": "Cirúrgico",
+          "sub": "só a função",
+          "icone": "caneta",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Arquivo, função, a regra certa e o comando de teste, num pedido só."
+        },
+        {
+          "id": "teste",
+          "titulo": "Passou?",
+          "sub": "os testes",
+          "icone": "check",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "Rode os testes. O que vale é a saída, não o \"pronto\" do modelo."
+        },
+        {
+          "id": "guarda",
+          "titulo": "Guarda",
+          "sub": "revisão",
+          "icone": "escudo",
+          "col": 1,
+          "lin": 3,
+          "detalhe": "Revise o commit contra o CLAUDE.md e as rules que valem para os arquivos que mudaram."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "chega",
+          "para": "inv"
+        },
+        {
+          "de": "inv",
+          "para": "sabe"
+        },
+        {
+          "de": "sabe",
+          "para": "recon",
+          "rot": "não"
+        },
+        {
+          "de": "recon",
+          "para": "cirurgico"
+        },
+        {
+          "de": "sabe",
+          "para": "cirurgico",
+          "rot": "sim"
+        },
+        {
+          "de": "cirurgico",
+          "para": "teste"
+        },
+        {
+          "de": "teste",
+          "para": "guarda",
+          "rot": "sim"
+        },
+        {
+          "de": "teste",
+          "para": "cirurgico",
+          "rot": "não",
+          "volta": "baixo"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "chega",
+            "inv"
+          ],
+          "ligar": [
+            "chega>inv"
+          ],
+          "titulo": "Primeiro, o inventário.",
+          "texto": "Uma vez por projeto. Ele vira a cola que você cita quando precisa."
+        },
+        {
+          "acende": [
+            "sabe",
+            "recon",
+            "cirurgico"
+          ],
+          "ligar": [
+            "inv>sabe",
+            "sabe>recon",
+            "recon>cirurgico",
+            "sabe>cirurgico"
+          ],
+          "titulo": "Onde, antes de o quê.",
+          "texto": "Se não sabe o arquivo, pergunte com o inventário citado. Depois peça só a mudança, naquela função."
+        },
+        {
+          "acende": [
+            "cirurgico",
+            "teste"
+          ],
+          "ligar": [
+            "cirurgico>teste",
+            "teste>cirurgico"
+          ],
+          "titulo": "Teste como prova.",
+          "texto": "Falhou: volta para o pedido, com a saída do teste. Passou: segue."
+        },
+        {
+          "acende": [
+            "teste",
+            "guarda"
+          ],
+          "ligar": [
+            "teste>guarda"
+          ],
+          "titulo": "E a guarda no fim.",
+          "texto": "Uma revisão confere se a mudança respeita as regras que valem para aqueles arquivos."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O esqueleto do inventário",
+      "sub": "A parte que um script faz sem errar: contar e listar. O resto, os subagentes completam com o cartão Inventário.",
+      "blocos": [
+        {
+          "rot": "Terminal · gerar o inventário",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-contexto-kit && git checkout -q aula6\npython3 ferramentas/inventario.py loja > loja/INVENTARIO.md\nhead -20 loja/INVENTARIO.md"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre># Inventário · loja\n\n## Pastas\n\n- `./` · 3 arquivo(s) · 24 linhas\n- `api/` · 3 arquivo(s) · 17 linhas\n- `app/` · 4 arquivo(s) · 49 linhas\n- `docs/` · 1 arquivo(s) · 5 linhas\n- `tests/` · 3 arquivo(s) · 43 linhas\n\n## Funções por arquivo\n\n- `api/rotas.py`: `post_pedido`\n- `app/estoque.py`: `disponivel`, `reservar`, `devolver`\n- `app/frete.py`: `calcular`\n- `app/pedidos.py`: `fechar`\n\n## Instruções para o agente\n\n- `CLAUDE.md` · 19 linhas</pre>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Os cartões",
+      "sub": "Regra de todos: diga onde olhar antes de dizer o que fazer.",
+      "blocos": [
+        {
+          "rot": "Arquivo · prompts/cartoes.md (tag aula6)",
+          "icone": "arquivo",
+          "conteudo": "# Cartões de prompt para projeto grande\n\nRegra de todos: diga ONDE olhar antes de dizer O QUE fazer. Troque o que está entre [colchetes].\n\n## Inventário (uma vez, ao chegar num projeto)\nRodei `python3 ../ferramentas/inventario.py . > INVENTARIO.md`. Use um subagente Explore por pasta de primeiro nível para completar o INVENTARIO.md:\no que cada pasta faz em uma frase, código morto, bugs conhecidos, testes que falham e uma lista curta dos arquivos que eu mais vou editar.\nCurto e em português simples. Não mude nenhum outro arquivo.\n\n## 1. Reconhecer\nAntes de mudar qualquer coisa, leia [arquivo] e me explique em 5 linhas como [assunto] funciona hoje.\n\n## 2. Varredura paralela\nUse três subagentes, um para cada área ([área 1], [área 2], [área 3]), e me diga como elas se ligam. Só o resumo volta para cá.\n\n## 3. Correção cirúrgica\nEm [arquivo], a função [função] faz [o que faz de errado]. A regra certa é [regra]. Corrija só essa função e rode [comando de teste].\n\n## 4. Planta (modo plano)\nQuero [recurso novo]. Analise [pasta 1] e [pasta 2] e proponha um plano de implementação. Não edite nada até eu aprovar.\n\n## 5. Efeito cascata\nAcabei de mudar [o quê] em [arquivo]. O que mais no projeto precisa mudar para acompanhar? Liste arquivo e linha.\n\n## 6. Guarda\nRevise o meu último commit e confira se ele respeita as regras do CLAUDE.md e das rules que valem para os arquivos que mudaram."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O teste que falha",
+      "sub": "Até a tag aula5, um teste do frete falha de propósito.",
+      "blocos": [
+        {
+          "rot": "Terminal · rodar os testes na tag aula5",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-contexto-kit && git checkout -q aula5\ncd loja && python3 -m unittest"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>..F.....\n======================================================================\nFAIL: test_exatamente_150_frete_gratis (tests.test_frete.TestFrete.test_exatamente_150_frete_gratis)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"~/formacao-competencia-contexto-kit/loja/tests/test_frete.py\", line 14, in test_exatamente_150_frete_gratis\n    self.assertEqual(frete.calcular(150.0, \"nordeste\"), 0.0)\nAssertionError: 25.0 != 0.0\n\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nFAILED (failures=1)</pre><p>O pedido de exatamente 150 pagou frete (25,0). A regra garimpada na aula 4 diz que não deveria. Só o tempo da linha <code>Ran 8 tests</code> muda de uma execução para outra.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O pedido cirúrgico",
+      "sub": "Arquivo, função, a regra e o teste. Compare com \"conserta o bug do frete\".",
+      "blocos": [
+        {
+          "rot": "Prompt · correção cirúrgica",
+          "icone": "chat",
+          "conteudo": "Em app/frete.py, a função calcular cobra frete de um pedido de exatamente 150.\nA regra certa está em .claude/rules/frete.md: frete grátis a partir de 150, inclusive.\nCorrija só essa função e rode python3 -m unittest."
+        },
+        {
+          "rot": "Terminal · a correção e os testes na tag aula6",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-contexto-kit && git checkout -q aula6\ngit diff aula5 aula6 -- loja/app/frete.py\ncd loja && python3 -m unittest"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>diff --git a/loja/app/frete.py b/loja/app/frete.py\nindex 1efcdfa..e4ebde2 100644\n--- a/loja/app/frete.py\n+++ b/loja/app/frete.py\n@@ -5,7 +5,7 @@ FRETE_GRATIS_A_PARTIR_DE = 150.0\n \n \n def calcular(subtotal, regiao):\n-    if subtotal &gt; FRETE_GRATIS_A_PARTIR_DE:\n+    if subtotal &gt;= FRETE_GRATIS_A_PARTIR_DE:\n         return 0.0\n     if regiao not in TABELA:\n         raise ValueError(f\"região desconhecida: {regiao}\")\n........\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK</pre><p>Um caractere: <code>&gt;</code> virou <code>&gt;=</code>. Os 8 testes passam.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Prática: escopo",
+      "sub": "Faça na ordem.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · O esqueleto",
+          "min": "5 min",
+          "texto": "Rode o bloco <b>gerar o inventário</b>.",
+          "pronto": "o <code>loja/INVENTARIO.md</code> existe e lista <code>total: 8 teste(s)</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · O inventário completo",
+          "min": "15 min",
+          "texto": "Na tag aula6, abra o Claude Code em <code>loja/</code> e cole o cartão <b>Inventário</b>.",
+          "pronto": "o INVENTARIO.md ganhou uma frase por pasta e a lista curta dos arquivos para editar."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · A correção cirúrgica",
+          "min": "10 min",
+          "texto": "Volte para a tag aula5 (<code>git checkout -q aula5</code>), abra o Claude Code em <code>loja/</code> e cole o prompt da correção cirúrgica. No fim, desfaça com <code>git checkout -- .</code> para voltar às tags.",
+          "pronto": "<code>python3 -m unittest</code> termina com <code>OK</code> e <code>git diff</code> mostra uma linha mudada em <code>app/frete.py</code>."
+        },
+        {
+          "id": "e4",
+          "titulo": "E4 · A planta do cupom",
+          "min": "10 min",
+          "texto": "Entre no modo plano (<code>Shift+Tab</code> ou <code>/plan</code>) e use o cartão <b>Planta</b> para o cupom de desconto, citando <code>app/</code> e <code>api/</code>.",
+          "pronto": "o Claude devolve um plano com os arquivos que mudariam, sem editar nada."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste o que aprendeu",
+      "sub": "A explicação aparece depois da sua resposta.",
+      "perguntas": [
+        {
+          "p": "Onde fica o inventário do projeto?",
+          "opcoes": [
+            "No CLAUDE.md da raiz, para entrar em toda sessão e nunca ser esquecido",
+            "Num arquivo à parte, citado com @ quando precisa",
+            "Numa rule sem paths",
+            "Na memória automática"
+          ],
+          "certa": 1,
+          "explica": "Inventário é cola de consulta. Na raiz ou numa rule sem paths, ele entraria em toda sessão.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Qual pedido gasta menos janela?",
+          "opcoes": [
+            "\"Conserta o bug do frete\"",
+            "\"Olha o projeto todo e vê o que está errado\"",
+            "\"Melhora o código do frete\"",
+            "\"Em app/frete.py, calcular cobra frete em 150; corrija e rode os testes\""
+          ],
+          "certa": 3,
+          "explica": "O pedido com arquivo, função e teste leva o Claude direto ao lugar. Os vagos o fazem explorar o projeto.",
+          "ref": "codigo"
+        },
+        {
+          "p": "O Claude disse \"pronto, todos os testes passam\". O que vale como prova?",
+          "opcoes": [
+            "A saída do python3 -m unittest",
+            "A frase dele",
+            "O número de linhas mudadas no diff, comparado com o tamanho do arquivo",
+            "O tempo que ele levou"
+          ],
+          "certa": 0,
+          "explica": "Quem fez tende a se aprovar. A saída do teste é a prova; a frase, não.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Você não sabe em que arquivo mexer. O próximo passo é:",
+          "opcoes": [
+            "pedir a mudança mesmo assim e deixar o Claude procurar pelo projeto",
+            "colar o projeto inteiro na conversa",
+            "perguntar com o @INVENTARIO.md citado, sem explorar o resto",
+            "criar um CLAUDE.md maior"
+          ],
+          "certa": 2,
+          "explica": "Primeiro onde, depois o quê. O inventário responde sem que o Claude leia o projeto inteiro.",
+          "ref": "fluxo"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Inventário",
+          "texto": "O script conta, os subagentes descrevem; fica num arquivo citado com @."
+        },
+        {
+          "t": "Escopo",
+          "texto": "Arquivo, função, regra e teste no mesmo pedido."
+        },
+        {
+          "t": "Prova",
+          "texto": "A saída do teste, não a frase do modelo; e uma guarda no fim."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Documentação: modo plano e outros modos de permissão",
+          "href": "https://code.claude.com/docs/en/permission-modes"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Inventário · loja
+
+## Pastas
+
+- `./` · 3 arquivo(s) · 24 linhas
+- `api/` · 3 arquivo(s) · 17 linhas
+- `app/` · 4 arquivo(s) · 49 linhas
+- `docs/` · 1 arquivo(s) · 5 linhas
+- `tests/` · 3 arquivo(s) · 43 linhas
+
+## Funções por arquivo
+
+- `api/rotas.py`: `post_pedido`
+- `app/estoque.py`: `disponivel`, `reservar`, `devolver`
+- `app/frete.py`: `calcular`
+- `app/pedidos.py`: `fechar`
+
+## Instruções para o agente
+
+- `CLAUDE.md` · 19 linhas

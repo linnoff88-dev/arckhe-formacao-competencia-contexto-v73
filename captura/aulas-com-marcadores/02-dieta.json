@@ -1,0 +1,399 @@
+{
+  "slug": "dieta",
+  "num": 2,
+  "menu": "Dieta",
+  "titulo": "CLAUDE.md curto: o teste da linha",
+  "titulo_curto": "Dieta do CLAUDE.md",
+  "minutos": 15,
+  "lead": "O CLAUDE.md da raiz entra em toda sessão. Cada linha que não ajuda ocupa espaço e disputa atenção com as que ajudam. Uma regra só decide o que fica: sem esta linha, o Claude erraria? Se não erraria, corta. Se só erraria numa parte do projeto, muda de lugar.",
+  "objetivo": "cortar o CLAUDE.md da loja para menos de 200 linhas com o teste da linha e mostrar a queda no medir.py e no /context.",
+  "competencias": [
+    "aplicar-o-teste-da-linha",
+    "cortar-o-derivavel",
+    "mover-para-rules"
+  ],
+  "pecas": [
+    "raiz",
+    "janela"
+  ],
+  "aprende": [
+    {
+      "t": "A regra única de tamanho e o teste da linha"
+    },
+    {
+      "t": "Os sete suspeitos de sempre num CLAUDE.md inchado"
+    },
+    {
+      "t": "Para onde vai o que não pode ficar na raiz"
+    }
+  ],
+  "hero_alt": "Uma tesoura cortando uma tira longa de papel; um cartão curto fica na frente.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "O teste, linha por linha",
+      "sub": "Clique em Próximo passo. Toda linha do CLAUDE.md passa por estas duas perguntas.",
+      "nos": [
+        {
+          "id": "linha",
+          "titulo": "Linha",
+          "sub": "do CLAUDE.md",
+          "icone": "arquivo",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Uma instrução, um item de lista, um parágrafo."
+        },
+        {
+          "id": "erra",
+          "titulo": "Erraria?",
+          "sub": "sem ela",
+          "icone": "alvo",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "Sem esta linha, o Claude faria algo errado neste projeto? \"Use Python\" num projeto que só tem Python: não erraria."
+        },
+        {
+          "id": "corta",
+          "titulo": "Corta",
+          "sub": "apaga",
+          "icone": "x",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "Apague. Se for segredo, apague e tranque o arquivo de onde veio (aula 3)."
+        },
+        {
+          "id": "toda",
+          "titulo": "Toda sessão?",
+          "sub": "vale sempre",
+          "icone": "relogio",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "A linha vale para qualquer tarefa, ou só quando se mexe numa parte (API, testes, docs)?"
+        },
+        {
+          "id": "fica",
+          "titulo": "Fica",
+          "sub": "na raiz",
+          "icone": "check",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "Fica no CLAUDE.md da raiz, curta e concreta: \"rode python3 -m unittest\", não \"teste o que fez\"."
+        },
+        {
+          "id": "muda",
+          "titulo": "Muda",
+          "sub": "de lugar",
+          "icone": "pasta",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "Vai para uma rule com <code>paths</code> ou um CLAUDE.md de pasta. Na raiz fica só o ponteiro."
+        },
+        {
+          "id": "proxima",
+          "titulo": "Próxima",
+          "sub": "linha",
+          "icone": "seta",
+          "col": 2,
+          "lin": 3,
+          "detalhe": "Repita até o fim do arquivo. Depois meça de novo."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "linha",
+          "para": "erra"
+        },
+        {
+          "de": "erra",
+          "para": "corta",
+          "rot": "não"
+        },
+        {
+          "de": "erra",
+          "para": "toda",
+          "rot": "sim"
+        },
+        {
+          "de": "toda",
+          "para": "fica",
+          "rot": "sim"
+        },
+        {
+          "de": "toda",
+          "para": "muda",
+          "rot": "parte"
+        },
+        {
+          "de": "fica",
+          "para": "proxima"
+        },
+        {
+          "de": "muda",
+          "para": "proxima"
+        },
+        {
+          "de": "proxima",
+          "para": "linha",
+          "rot": "de novo",
+          "volta": "esq"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "linha",
+            "erra"
+          ],
+          "ligar": [
+            "linha>erra"
+          ],
+          "titulo": "A pergunta que decide.",
+          "texto": "Sem esta linha, o Claude erraria neste projeto? É a única pergunta. Gosto, costume e \"é bom lembrar\" não contam."
+        },
+        {
+          "acende": [
+            "erra",
+            "corta"
+          ],
+          "ligar": [
+            "erra>corta"
+          ],
+          "titulo": "Não erraria: corta.",
+          "texto": "Regra genérica, passo a passo de instalação, árvore de pastas e lista de recursos o modelo já sabe ou descobre lendo o projeto."
+        },
+        {
+          "acende": [
+            "toda",
+            "fica",
+            "muda"
+          ],
+          "ligar": [
+            "erra>toda",
+            "toda>fica",
+            "toda>muda"
+          ],
+          "titulo": "Erraria: em toda sessão?",
+          "texto": "Se vale sempre, fica na raiz. Se vale só numa parte, muda para uma rule com paths e a raiz guarda só o ponteiro."
+        },
+        {
+          "acende": [
+            "proxima",
+            "linha"
+          ],
+          "ligar": [
+            "fica>proxima",
+            "muda>proxima",
+            "proxima>linha"
+          ],
+          "titulo": "Até o fim do arquivo.",
+          "texto": "No fim, o arquivo tem de ficar abaixo de 200 linhas: é a meta que a documentação do Claude Code dá por arquivo."
+        }
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Uma regra só de tamanho",
+      "sub": "Você vai achar números diferentes por aí. Aqui vale um.",
+      "passos": [
+        {
+          "titulo": "A meta",
+          "sub": "abaixo de 200",
+          "texto": [
+            "A documentação do Claude Code pede menos de 200 linhas por CLAUDE.md: arquivo maior ocupa mais e é seguido com menos cuidado. Acima disso, o Claude Code avisa ao abrir e no <code>/status</code>.",
+            "Abaixo de 200, quem decide é o teste da linha, não um número menor."
+          ]
+        },
+        {
+          "titulo": "Os suspeitos",
+          "sub": "o que sai",
+          "texto": [
+            "Sumário, \"como começar\", árvore de pastas, regra genérica (\"código limpo\"), exemplo de código longo, regra de um caso só (\"o pedido da Dona Célia\") e instrução sobre algo velho (citar a função antiga faz o Claude usá-la).",
+            "E segredo: chave nunca fica em CLAUDE.md."
+          ]
+        },
+        {
+          "titulo": "Importar não emagrece",
+          "sub": "@arquivo",
+          "texto": [
+            "<code>@docs/regras.md</code> dentro do CLAUDE.md organiza, mas o arquivo importado entra junto, em toda sessão. Para pagar só quando serve, use rule com paths."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Os suspeitos da loja",
+      "sub": "O conferir_claudemd.py marca os suspeitos de sempre. Quem julga a linha é você.",
+      "blocos": [
+        {
+          "rot": "Terminal · os suspeitos do CLAUDE.md inchado",
+          "icone": "terminal",
+          "conteudo": "@@bloco:a1b-suspeitos@@"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "@@saida:a1b-suspeitos@@"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Depois da dieta",
+      "sub": "Na tag aula2, a raiz ficou com o que vale sempre; API, testes, docs e estoque viraram rules com paths.",
+      "blocos": [
+        {
+          "rot": "Arquivo · loja/CLAUDE.md (tag aula2)",
+          "icone": "arquivo",
+          "conteudo": "@@arquivo:aula2:loja/CLAUDE.md@@"
+        },
+        {
+          "rot": "Arquivo · loja/.claude/rules/api.md (tag aula2)",
+          "icone": "arquivo",
+          "conteudo": "@@arquivo:aula2:loja/.claude/rules/api.md@@"
+        },
+        {
+          "rot": "Terminal · conferir e medir de novo",
+          "icone": "terminal",
+          "conteudo": "@@bloco:a2a-dieta@@"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "@@saida:a2a-dieta@@<p>O que entra sempre caiu de ≈1647 para ≈222 tokens (estimativa). As regras de API, testes, docs e estoque continuam existindo: só entram quando o Claude mexe naquela parte.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Pedir a dieta ao próprio Claude",
+      "sub": "No seu projeto, dentro do Claude Code. Ele propõe; você aprova linha por linha.",
+      "blocos": [
+        {
+          "rot": "Prompt · dieta do CLAUDE.md",
+          "icone": "chat",
+          "conteudo": "Leia o CLAUDE.md da raiz. Para cada linha, responda: sem ela você erraria neste projeto?\nMonte uma tabela com três colunas: linha, decisão (corta / fica / muda para uma rule) e o motivo em poucas palavras.\nPara as que mudam, proponha o arquivo em .claude/rules/ e o padrão do campo paths.\nNão edite nada até eu aprovar a tabela."
+        }
+      ]
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Prática: a dieta",
+      "sub": "Faça na ordem.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · A loja antes e depois",
+          "min": "5 min",
+          "texto": "Rode os blocos <b>os suspeitos</b> e <b>conferir e medir de novo</b>.",
+          "pronto": "a primeira saída termina com <code>Corrija antes de seguir.</code> e a segunda com <code>total sempre: ≈222 tokens</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · Os suspeitos do seu CLAUDE.md",
+          "min": "10 min",
+          "texto": "Rode <code>python3 ~/formacao-competencia-contexto-kit/ferramentas/conferir_claudemd.py CLAUDE.md</code> na raiz do seu projeto. Depois use o prompt da dieta e aprove a tabela.",
+          "pronto": "o conferir sai sem segredo e com o arquivo abaixo de 200 linhas, e o MEDICOES.md lista três linhas que você cortou, com o motivo."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · A queda medida",
+          "min": "5 min",
+          "texto": "Numa sessão nova, rode <code>/context</code> de novo e compare com o número da aula 1.",
+          "pronto": "o MEDICOES.md tem o antes e o depois do mesmo item do /context."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste o que aprendeu",
+      "sub": "A explicação aparece depois da sua resposta.",
+      "perguntas": [
+        {
+          "p": "A linha \"Use Python\" num projeto que só tem Python:",
+          "opcoes": [
+            "Fica, porque é a linguagem do projeto",
+            "Muda para uma rule de Python",
+            "Sai: o Claude não erraria sem ela",
+            "Vira um comentário no código"
+          ],
+          "certa": 2,
+          "explica": "O Claude vê que o projeto é Python ao ler qualquer arquivo. A linha não muda o que ele faz, então não passa no teste.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "A regra \"toda rota nova ganha um teste\" vale só quando se mexe na API. Onde ela fica?",
+          "opcoes": [
+            "Numa rule com paths que casa com os arquivos da API",
+            "No CLAUDE.md da raiz, no topo",
+            "Num @arquivo importado pela raiz",
+            "Em lugar nenhum: o Claude já sabe"
+          ],
+          "certa": 0,
+          "explica": "Vale só numa parte, então muda de lugar. O @import entraria junto com a raiz em toda sessão, e o Claude não sabe essa regra da sua equipe sozinho.",
+          "ref": "passos"
+        },
+        {
+          "p": "Por que tirar \"use reservar_v1 para reservas antigas (descontinuada)\"?",
+          "opcoes": [
+            "Porque é longa demais e ocupa várias linhas do arquivo da raiz",
+            "Porque citar a função velha faz o Claude usá-la",
+            "Porque o Claude não lê listas",
+            "Porque fica melhor em inglês"
+          ],
+          "certa": 1,
+          "explica": "Instrução sobre algo velho põe o nome velho na janela, e o Claude tende a usar o que vê. Se a função saiu, a linha sai junto.",
+          "ref": "passos"
+        },
+        {
+          "p": "Qual é a meta de tamanho de um CLAUDE.md neste curso?",
+          "opcoes": [
+            "16 linhas, sem exceção",
+            "50 linhas de instrução",
+            "Quanto menor melhor, mesmo que isso corte uma regra que o Claude usava",
+            "Abaixo de 200 linhas, e cada linha passa no teste"
+          ],
+          "certa": 3,
+          "explica": "200 é a meta da documentação; abaixo dela, quem decide é o teste da linha. Número pequeno fixo faz cortar regra que o Claude precisava.",
+          "ref": "passos"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "O teste",
+          "texto": "Sem esta linha, o Claude erraria? Não: corta. Sim, sempre: fica. Sim, numa parte: muda."
+        },
+        {
+          "t": "A meta",
+          "texto": "Abaixo de 200 linhas por arquivo; @import não reduz o custo."
+        },
+        {
+          "t": "Medir",
+          "texto": "Antes e depois, no medir.py e no /context."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Documentação: escrever instruções que funcionam",
+          "href": "https://code.claude.com/docs/en/memory"
+        }
+      ]
+    }
+  ]
+}

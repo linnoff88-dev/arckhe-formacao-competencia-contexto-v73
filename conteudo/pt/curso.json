@@ -1,0 +1,326 @@
+{
+  "id": "formacao-competencia-contexto-v73",
+  "lang": "pt-BR",
+  "url": "https://inematds.github.io/formacao-competencia-contexto-v73/",
+  "nome": "Contexto: o que o agente lê",
+  "sub": "Formação Competência com Agentes · curso 2 de 15",
+  "icone": "camadas",
+  "volta": {
+    "t": "INEMA.CLUB · todos os cursos",
+    "href": "https://inema.club/"
+  },
+  "lado_card": {
+    "rot": "Kit do curso",
+    "t": "Kit Contexto Enxuto",
+    "texto": "Uma loja de exemplo com o CLAUDE.md inchado e as ferramentas para medir e enxugar. Uma tag por aula (aula1 … aula7).",
+    "link": "Abrir o kit no GitHub",
+    "href": "https://github.com/inematds/formacao-competencia-contexto-kit"
+  },
+  "rodape": "INEMA.CLUB · conteúdo aberto e gratuito · formato INEMA Learning v7.3 · <a href=\"https://inema.club/\">inema.club</a> · <a href=\"https://github.com/inematds/formacao-competencia-contexto-kit\">kit do curso</a>",
+  "videos": {},
+  "kit": {
+    "repo": "https://github.com/inematds/formacao-competencia-contexto-kit",
+    "local": "~/projetos/formacao-competencia-contexto-kit"
+  },
+  "inicio": {
+    "kicker": "Curso 2 · 7 aulas · Claude Code",
+    "titulo": "Seu Claude Code erra mais e gasta mais quando lê o que não precisa. Escolha o que ele lê.",
+    "lead": "Toda sessão começa com uma pilha de texto que você nem vê: CLAUDE.md, regras, memória, conversa. Quando a pilha cresce, a resposta piora e a sessão custa mais. Aqui você mede o que o agente lê, corta o que sobra, põe cada regra no lugar certo e delega o trabalho pesado para quem tem janela própria.",
+    "cta": "Começar pela aula 1",
+    "cta2": {
+      "t": "Ver o kit no GitHub",
+      "href": "https://github.com/inematds/formacao-competencia-contexto-kit"
+    },
+    "capa_alt": "Contexto: o que o agente lê. Uma pilha pequena de cartões e uma lupa sobre uma mesa escura.",
+    "numeros": [
+      {
+        "v": "7",
+        "t": "aulas, uma camada por vez"
+      },
+      {
+        "v": "200",
+        "t": "linhas: a meta de tamanho por CLAUDE.md"
+      },
+      {
+        "v": "4",
+        "t": "jeitos de delegar a um subagente"
+      },
+      {
+        "v": "0",
+        "t": "chave de API: tudo local ou na sua assinatura"
+      }
+    ],
+    "aulas_titulo": "As aulas",
+    "aulas_sub": "Cada aula acende uma parte do mapa. No kit, cada aula é uma tag: git checkout aula1, aula2…",
+    "blocos": [
+      {
+        "t": "Para quem é",
+        "itens": [
+          "Quem já usa o Claude Code e quer respostas melhores com menos gasto.",
+          "Quem tem um CLAUDE.md que só cresce e não sabe o que tirar.",
+          "Quem trabalha em projeto grande e se perde no meio da sessão."
+        ]
+      },
+      {
+        "t": "O que você sai fazendo",
+        "itens": [
+          "Medir o que entra em toda sessão e o que entra só quando serve.",
+          "Um CLAUDE.md curto, regras por caminho e o .env trancado.",
+          "Subagentes, inventário do projeto e uma memória mínima que entra sozinha."
+        ]
+      }
+    ]
+  },
+  "mapa": {
+    "titulo": "O mapa do que o agente lê",
+    "sub": "No meio, a janela: tudo o que o Claude tem na cabeça agora. Clique numa peça para ver quando ela entra e em que aula você mexe nela.",
+    "aqui": "Você está aqui",
+    "aqui_sub": "as peças acesas são as desta aula",
+    "nos": [
+      {
+        "id": "raiz",
+        "titulo": "CLAUDE.md",
+        "sub": "entra sempre",
+        "icone": "arquivo",
+        "col": 1,
+        "lin": 1,
+        "detalhe": "O CLAUDE.md da pasta onde a sessão abre. Entra em toda sessão, antes do primeiro pedido, e volta do disco depois de uma compactação. Por isso cada linha dele custa em toda conversa."
+      },
+      {
+        "id": "pasta",
+        "titulo": "De pasta",
+        "sub": "ao entrar",
+        "icone": "pasta",
+        "col": 2,
+        "lin": 1,
+        "detalhe": "Um CLAUDE.md dentro de uma subpasta (<code>api/CLAUDE.md</code>). Só entra quando o Claude lê ou edita algo nessa pasta."
+      },
+      {
+        "id": "rules",
+        "titulo": "Rules",
+        "sub": "por caminho",
+        "icone": "lista",
+        "col": 3,
+        "lin": 1,
+        "detalhe": "Arquivos em <code>.claude/rules/</code>. Com o campo <code>paths</code>, só entram quando o Claude mexe num arquivo que casa com o padrão. Sem <code>paths</code>, entram sempre."
+      },
+      {
+        "id": "memoria",
+        "titulo": "Memória",
+        "sub": "por hook",
+        "icone": "memoria",
+        "col": 1,
+        "lin": 2,
+        "detalhe": "Um resumo curto do projeto (quem, agora, próximo passo) que um hook injeta no começo de toda sessão, e que a compactação não apaga."
+      },
+      {
+        "id": "janela",
+        "titulo": "Janela",
+        "sub": "o que ele lê agora",
+        "icone": "camadas",
+        "col": 2,
+        "lin": 2,
+        "detalhe": "A janela de contexto: tudo o que o modelo tem na frente para decidir. Cabe muito, mas não tudo, e quanto mais coisa sem uso, pior a resposta e maior o gasto. O comando <code>/context</code> mostra o que tem nela."
+      },
+      {
+        "id": "subagentes",
+        "titulo": "Subagentes",
+        "sub": "janela própria",
+        "icone": "robo",
+        "col": 3,
+        "lin": 2,
+        "detalhe": "Ajudantes que trabalham numa janela de contexto própria e devolvem só o resumo. A leitura pesada fica fora da sua janela."
+      },
+      {
+        "id": "garimpo",
+        "titulo": "Garimpo",
+        "sub": "sessões antigas",
+        "icone": "lupa",
+        "col": 1,
+        "lin": 3,
+        "detalhe": "Cada sessão fica gravada num arquivo <code>.jsonl</code>. Em vez de retomar uma sessão velha inteira, você busca só o trecho útil e transforma a decisão em regra ou memória."
+      },
+      {
+        "id": "conversa",
+        "titulo": "Conversa",
+        "sub": "só cresce",
+        "icone": "chat",
+        "col": 2,
+        "lin": 3,
+        "detalhe": "Seus pedidos, as respostas, os arquivos lidos e as saídas de comando. É a parte que mais cresce. <code>/clear</code> zera; <code>/compact</code> resume."
+      },
+      {
+        "id": "inventario",
+        "titulo": "Inventário",
+        "sub": "a cola",
+        "icone": "grafico",
+        "col": 3,
+        "lin": 3,
+        "detalhe": "Um arquivo curto com o mapa do projeto (pastas, funções, testes, onde editar). Não fica no CLAUDE.md: você cita com <code>@</code> quando precisa."
+      }
+    ],
+    "ligacoes": [
+      {
+        "de": "raiz",
+        "para": "janela",
+        "rot": "sempre"
+      },
+      {
+        "de": "pasta",
+        "para": "janela",
+        "rot": "entra"
+      },
+      {
+        "de": "rules",
+        "para": "janela",
+        "rot": "casa"
+      },
+      {
+        "de": "memoria",
+        "para": "janela",
+        "rot": "hook"
+      },
+      {
+        "de": "janela",
+        "para": "subagentes",
+        "rot": "manda",
+        "volta": "cima"
+      },
+      {
+        "de": "subagentes",
+        "para": "janela",
+        "rot": "resumo"
+      },
+      {
+        "de": "conversa",
+        "para": "janela",
+        "rot": "cresce"
+      },
+      {
+        "de": "conversa",
+        "para": "garimpo",
+        "rot": "grava"
+      },
+      {
+        "de": "garimpo",
+        "para": "memoria",
+        "rot": "vira"
+      },
+      {
+        "de": "subagentes",
+        "para": "inventario",
+        "rot": "gera"
+      },
+      {
+        "de": "inventario",
+        "para": "conversa",
+        "rot": "@"
+      }
+    ]
+  },
+  "ui": {
+    "pular": "Pular para o conteúdo",
+    "aulas": "Aulas",
+    "concluido": "concluído",
+    "aula": "Aula",
+    "nesta_aula": "Nesta aula, você vai aprender:",
+    "objetivo": "Objetivo:",
+    "proxima_aula": "Próxima aula",
+    "aula_anterior": "Aula anterior",
+    "voltar_inicio": "Voltar ao início do curso",
+    "marcar_concluida": "Marcar aula como concluída",
+    "dg_dica": "Clique em cada bloco do diagrama para ver o que ele faz.",
+    "copiar": "Copiar",
+    "copiado": "Copiado",
+    "selo_simulacao": "Simulação: exemplo ilustrativo",
+    "selo_real": "Exemplo do repositório",
+    "pronto_quando": "Pronto quando:",
+    "fiz": "Fiz este exercício",
+    "video_pagina": "Página do vídeo com roteiro",
+    "pergunta": "Pergunta",
+    "de": "de",
+    "cert_tag": "competência",
+    "correto": "Correto",
+    "errado": "Não é essa",
+    "quiz_aguarda": "Escolha uma alternativa. A explicação aparece depois da sua tentativa.",
+    "proxima_pergunta": "Próxima pergunta",
+    "quiz_ver": "Ver resultado",
+    "quiz_fim": "Teste concluído",
+    "quiz_total": "Você acertou {a} de {n}. Acertando todas, a aula é marcada como concluída.",
+    "aparencia": "Aparência",
+    "tamanho_texto": "Tamanho do texto",
+    "tema": "Tema",
+    "tema_escuro": "Escuro",
+    "tema_papel": "Papel claro",
+    "role_dica": "Role a página: cada etapa abaixo acende a sua parte do diagrama.",
+    "pre_requisito": "requer",
+    "ver_aula": "Ver a aula",
+    "mapa_dica": "Clique num exercício para ver o que fazer e o \"pronto quando\".",
+    "etapas": "Etapas",
+    "exercicios": "exercícios",
+    "rever": "Rever:",
+    "revisar_erradas": "Revisar as erradas",
+    "refazer": "Refazer o teste",
+    "h_semana": "h por semana",
+    "data_inicio": "Data de início",
+    "ritmo": "Tempo disponível",
+    "gerar_plano": "Gerar meu plano",
+    "baixar_md": "Baixar plano.md",
+    "baixar_ics": "Baixar para o calendário (.ics)",
+    "ind_estudo": "Estudo (aulas)",
+    "ind_pratica": "Prática declarada",
+    "ind_nota": "Prática = exercícios que você marcou como feitos. A comprovação vem na prova da certificação.",
+    "estudo": {
+      "titulo": "Seu estudo",
+      "continuar": "Continuar de onde parei",
+      "comecar": "Começar pela aula 1",
+      "cta_continuar": "Continuar a aula {n}",
+      "hoje": "hoje",
+      "ontem": "ontem",
+      "ha_dias": "há {n} dias",
+      "desempenho": "Desempenho nos testes",
+      "notas": "Minhas anotações",
+      "dados": "Copiar meus dados",
+      "sem_testes": "Nenhum teste feito ainda. O teste fica no fim de cada aula.",
+      "nao_fez": "teste ainda não feito",
+      "ultimo": "Último",
+      "melhor": "Melhor",
+      "tentativas": "tentativas",
+      "tentativa": "tentativa",
+      "tudo_certo": "Acertou tudo no último teste.",
+      "rever": "Para rever",
+      "resposta": "Resposta certa:",
+      "ir_teste": "Refazer o teste",
+      "sem_notas": "Nenhuma anotação ainda. Na aula, selecione um trecho do texto e toque em Marcar ou Anotar.",
+      "so_marcado": "(só marcado)",
+      "marcar": "Marcar",
+      "anotar": "Anotar",
+      "salvar": "Salvar",
+      "apagar": "Apagar marca",
+      "fechar": "Fechar",
+      "nota_ph": "Escreva sua anotação sobre este trecho…",
+      "um_bloco": "Marque dentro de um parágrafo só.",
+      "nao_marca": "Este trecho não pode ser marcado.",
+      "dados_exp": "Seu progresso, suas anotações e as notas dos testes ficam só neste navegador. Baixe uma cópia (.json) para guardar ou para continuar em outro computador ou navegador; lá, carregue a cópia. Carregar soma com o que já existe e não apaga nada.",
+      "exportar": "Baixar cópia",
+      "importar": "Carregar cópia",
+      "import_ok": "Cópia carregada ({n} itens). Atualizando a página…",
+      "import_erro": "Arquivo não reconhecido. Nada foi alterado.",
+      "import_outro": "Esta cópia é de outro curso. Nada foi alterado.",
+      "export_ok": "Cópia baixada."
+    },
+    "conv_dica": "Escolha a sua resposta. O comentário aparece logo depois e a conversa segue conforme a escolha.",
+    "conv_voce": "Você",
+    "conv_escolha": "Sua resposta",
+    "conv_boa": "Boa escolha",
+    "conv_meio": "Dá para melhorar",
+    "conv_ruim": "Escolha fraca",
+    "conv_fim": "Fim da conversa",
+    "conv_placar": "Você fez {p} de {m} pontos possíveis.",
+    "conv_licao": "Lição:",
+    "conv_recomecar": "Recomeçar a conversa",
+    "conv_feita": "Seu melhor placar: {p} de {m} pontos.",
+    "fx_ant": "Anterior",
+    "fx_prox": "Próximo passo"
+  }
+}
