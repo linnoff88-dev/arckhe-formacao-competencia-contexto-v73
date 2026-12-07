@@ -68,6 +68,6 @@ Nenhuma ferramenta chama modelo nem API. Capturas: `KIT_LOCAL=~/projetos/formaca
 ## Pendências
 
 - Publicar (repo do curso + kit + Pages) só quando o Nei aprovar; antes disso, `validar.py --links` acusa 404 no link do kit (esperado).
-- Revisor independente (quem chamou roda).
+- Revisão independente r1 (nota 7, reprovado) aplicada em 07/12/2026: quiz 3·4, alt da capa, hero da aula 1 refeito, nome do método na chamada, termos explicados, E3 paralelo na aula 5, garimpo "em 2 de 4 sessões". O "PRO" do cabeçalho vem do formato e não foi mexido.
 - Não testado numa sessão real: o deny do `.env`, os subagentes e o hook carregando dentro do Claude Code aberto em `loja/` (a documentação confirma a pasta; o hook foi testado só por `echo`). Sem captura real de sessão do Claude Code (o `claude -p` foi negado nesta sessão): as práticas E2 das aulas 5–7 são feitas pelo aluno na sessão dele, com "pronto quando" estrutural.
 - EN/ES não feitos.

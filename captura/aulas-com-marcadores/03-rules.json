@@ -235,7 +235,7 @@
     {
       "tipo": "codigo",
       "titulo": "As peças da tag aula3",
-      "sub": "A rule da API, o CLAUDE.md da pasta e a trava do .env.",
+      "sub": "A rule da API, o CLAUDE.md da pasta e a trava do .env. O bloco entre <code>---</code> no topo da rule é o cabeçalho (frontmatter): é ali que fica o <code>paths</code>.",
       "blocos": [
         {
           "rot": "Arquivo · loja/.claude/rules/api.md (tag aula3)",
@@ -350,7 +350,7 @@
             "Um script que abre o .env por conta própria",
             "A ferramenta Read no .env",
             "Um <code>cat .env</code>",
-            "A busca por arquivos, que ainda encontraria o .env na pasta do projeto"
+            "A ferramenta Grep do Claude procurando dentro do .env"
           ],
           "certa": 0,
           "explica": "O deny cobre a ferramenta Read, comandos como cat e as buscas. Script que abre o arquivo sozinho não passa por essa regra: para isso existe o sandbox.",

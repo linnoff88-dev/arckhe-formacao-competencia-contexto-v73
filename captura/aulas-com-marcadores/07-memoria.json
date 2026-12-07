@@ -5,7 +5,7 @@
   "titulo": "Memória mínima que entra sozinha",
   "titulo_curto": "Memória mínima",
   "minutos": 15,
-  "lead": "Toda sessão nova começa sem saber quem você é, o que já foi decidido e qual é o próximo passo. Escrever \"leia o arquivo tal\" no CLAUDE.md é um pedido que o modelo pode pular. Um hook não pula: ele injeta um resumo curto no começo de toda sessão e protege o essencial quando a conversa é compactada.",
+  "lead": "Toda sessão nova começa só com o que está no CLAUDE.md e na memória automática: o que você decidiu ontem e qual é o próximo passo ficam de fora. Escrever \"leia o arquivo tal\" no CLAUDE.md é um pedido que o modelo pode pular. Um hook não pula: ele injeta um resumo curto no começo de toda sessão e protege o essencial quando a conversa é compactada.",
   "objetivo": "ligar o hook que injeta o PRIME.md da loja no começo da sessão e na compactação, e conferir que o resumo cabe em menos de 200 tokens.",
   "competencias": [
     "projetar-memoria-minima",
@@ -241,7 +241,7 @@
     {
       "tipo": "codigo",
       "titulo": "Testar o hook sem abrir o Claude",
-      "sub": "O Claude Code manda um JSON no stdin do hook. Você manda o mesmo com echo.",
+      "sub": "O Claude Code manda um JSON na entrada padrão (stdin) do hook. Você manda o mesmo com echo. O hook responde com o PRIME no campo <code>additionalContext</code>, o texto que entra na janela.",
       "blocos": [
         {
           "rot": "Terminal · o começo da sessão",

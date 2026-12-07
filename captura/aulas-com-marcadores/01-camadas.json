@@ -34,7 +34,7 @@
       "t": "Medir com o /context e com o medir.py do kit"
     }
   ],
-  "hero_alt": "Cinco placas de vidro empilhadas em camadas, cada uma com um brilho diferente.",
+  "hero_alt": "Cinco bandejas de acrílico empilhadas, cada uma com um tipo de papel; a de baixo, a mais cheia.",
   "secoes": [
     {
       "tipo": "fluxo",
@@ -219,7 +219,7 @@
           "sub": "toda sessão",
           "texto": [
             "CLAUDE.md da pasta onde a sessão abre e das pastas acima, rules sem <code>paths</code>, as primeiras 200 linhas (ou 25 KB) do <code>MEMORY.md</code> da memória automática, nomes das ferramentas MCP e a descrição de cada skill.",
-            "É a camada que mais vale enxugar: ela se repete em toda conversa."
+            "É a que mais vale enxugar: se repete sempre."
           ]
         },
         {
@@ -227,7 +227,7 @@
           "sub": "pasta e caminho",
           "texto": [
             "CLAUDE.md de subpasta entra quando o Claude lê ou edita algo naquela pasta. Rule com <code>paths</code> entra quando ele mexe num arquivo que casa com o padrão.",
-            "Custa só quando serve."
+            "Custa quando serve."
           ]
         },
         {
@@ -241,14 +241,14 @@
           "titulo": "Por gatilho",
           "sub": "hooks",
           "texto": [
-            "Hooks são programas que rodam fora do modelo, em eventos como o começo da sessão. Rodar não gasta janela; mas o que o hook devolve como contexto entra nela. A aula 7 usa isso de propósito."
+            "Hooks são programas que rodam fora do modelo, em eventos como o começo da sessão. Rodar não gasta janela; o que o hook devolve como contexto, sim. A aula 7 usa isso."
           ]
         },
         {
           "titulo": "Conversa",
           "sub": "só cresce",
           "texto": [
-            "Pedidos, respostas, arquivos lidos, saídas de comando. É a parte que mais cresce e a que você controla com <code>/clear</code>, <code>/compact</code> e subagentes."
+            "Pedidos, respostas, arquivos lidos, saídas de comando. Cresce mais que tudo; você controla com <code>/clear</code>, <code>/compact</code> e subagentes."
           ]
         }
       ]
@@ -300,7 +300,7 @@
           "id": "e1",
           "titulo": "E1 · Medir a loja",
           "min": "5 min",
-          "texto": "Rode o bloco <b>baixar o kit e medir</b>.",
+          "texto": "Rode o bloco <b>baixar o kit e medir</b>. Enquanto o kit não estiver no GitHub, o mesmo conteúdo está na pasta local do kit, com as mesmas tags (cada tag é uma foto do kit no fim de uma aula).",
           "pronto": "a saída mostra <code>CLAUDE.md 225 linhas</code> na camada SEMPRE e a seção SOB DEMANDA vazia."
         },
         {
@@ -314,7 +314,7 @@
           "id": "e3",
           "titulo": "E3 · Sempre × sob demanda no seu projeto",
           "min": "5 min",
-          "texto": "Rode o <code>medir.py</code> na pasta do seu projeto e copie as duas seções para o MEDICOES.md.",
+          "texto": "Rode o <code>medir.py</code> na pasta do seu projeto e copie as duas seções no MEDICOES.md. O total sai menor que o do <code>/context</code>: o medir só olha a pasta do projeto, sem o <code>~/.claude/CLAUDE.md</code>, as pastas acima, a memória automática, MCP e skills.",
           "pronto": "o MEDICOES.md tem o \"total sempre\" do seu projeto e a lista do que é sob demanda (mesmo que seja \"nada\")."
         }
       ]

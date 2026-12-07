@@ -4,4 +4,4 @@
 /home/bia/loja       3f2a9c10  2026-10-02 14:02  Claude: Anotado: frete grátis a partir de 150, inclusive. Quer que eu mude o c…
 /home/bia/site       b7e0a3f4  2026-10-05 16:20  você : No site, coloca um aviso de frete grátis no topo.
 /home/bia/site       b7e0a3f4  2026-10-05 16:21  Claude: Coloquei o aviso: 'Frete grátis acima de R$ 150'.
-6 trecho(s) com "frete grátis" em 4 sessões.
+6 trecho(s) com "frete grátis" em 2 de 4 sessões.

@@ -24,14 +24,14 @@
   },
   "inicio": {
     "kicker": "Curso 2 · 7 aulas · Claude Code",
-    "titulo": "Seu Claude Code erra mais e gasta mais quando lê o que não precisa. Escolha o que ele lê.",
+    "titulo": "Seu Claude Code erra mais e gasta mais quando lê o que não precisa. A dieta do contexto escolhe o que ele lê.",
     "lead": "Toda sessão começa com uma pilha de texto que você nem vê: CLAUDE.md, regras, memória, conversa. Quando a pilha cresce, a resposta piora e a sessão custa mais. Aqui você mede o que o agente lê, corta o que sobra, põe cada regra no lugar certo e delega o trabalho pesado para quem tem janela própria.",
     "cta": "Começar pela aula 1",
     "cta2": {
       "t": "Ver o kit no GitHub",
       "href": "https://github.com/inematds/formacao-competencia-contexto-kit"
     },
-    "capa_alt": "Contexto: o que o agente lê. Uma pilha pequena de cartões e uma lupa sobre uma mesa escura.",
+    "capa_alt": "Contexto: o que o agente lê. Uma mulher de blazer coral escolhe poucos cartões na mão, com uma montanha de papéis desfocada atrás.",
     "numeros": [
       {
         "v": "7",
@@ -51,7 +51,7 @@
       }
     ],
     "aulas_titulo": "As aulas",
-    "aulas_sub": "Cada aula acende uma parte do mapa. No kit, cada aula é uma tag: git checkout aula1, aula2…",
+    "aulas_sub": "Cada aula acende uma parte do mapa. No kit, cada aula é uma tag do git, uma foto do kit no fim daquela aula: git checkout aula1, aula2…",
     "blocos": [
       {
         "t": "Para quem é",

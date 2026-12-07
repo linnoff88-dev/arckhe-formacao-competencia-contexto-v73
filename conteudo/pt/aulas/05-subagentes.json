@@ -199,7 +199,7 @@
           "sub": "mapa primeiro",
           "texto": [
             "Subagentes Explore mapeiam onde a mudança entra; a sessão principal faz só a mudança, sem reler o projeto.",
-            "O Explore não edita (não tem Edit nem Write) e começa sem o seu CLAUDE.md: ponha na mensagem o que ele precisa saber."
+            "O Explore é um subagente que já vem embutido no Claude Code, feito para procurar. Ele não edita (não tem Edit nem Write) e começa sem o seu CLAUDE.md: ponha na mensagem o que ele precisa saber."
           ]
         },
         {
@@ -289,7 +289,14 @@
         },
         {
           "id": "e3",
-          "titulo": "E3 · Um subagente seu",
+          "titulo": "E3 · Verificação em paralelo",
+          "min": "10 min",
+          "texto": "Na mesma sessão, cole o prompt da verificação em paralelo.",
+          "pronto": "a conversa mostra duas chamadas de subagente, uma por arquivo de teste, e volta, para cada arquivo, os cenários cobertos e os que faltam."
+        },
+        {
+          "id": "e4",
+          "titulo": "E4 · Um subagente seu",
           "min": "10 min",
           "texto": "No seu projeto, crie <code>.claude/agents/revisor.md</code> a partir do da loja e rode o <code>conferir_agentes.py</code> nele.",
           "pronto": "o conferir sai com <code>0 erro(s)</code> e o seu revisor com <code>edita arquivos: não</code>."

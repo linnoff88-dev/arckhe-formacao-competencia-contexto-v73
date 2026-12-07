@@ -293,14 +293,14 @@
           "id": "e3",
           "titulo": "E3 · A correção cirúrgica",
           "min": "10 min",
-          "texto": "Volte para a tag aula5 (<code>git checkout -q aula5</code>), abra o Claude Code em <code>loja/</code> e cole o prompt da correção cirúrgica. No fim, desfaça com <code>git checkout -- .</code> para voltar às tags.",
-          "pronto": "<code>python3 -m unittest</code> termina com <code>OK</code> e <code>git diff</code> mostra uma linha mudada em <code>app/frete.py</code>."
+          "texto": "Volte para a tag aula5 (<code>git -C ~/formacao-competencia-contexto-kit checkout -q aula5</code>), abra o Claude Code em <code>loja/</code> e cole o prompt da correção cirúrgica. No fim, desfaça de qualquer pasta com <code>git -C ~/formacao-competencia-contexto-kit checkout -- .</code> para voltar às tags.",
+          "pronto": "<code>python3 -m unittest</code> (o executor de testes do Python) termina com <code>OK</code> e <code>git diff</code> (o que mudou desde a tag) mostra uma linha mudada em <code>app/frete.py</code>."
         },
         {
           "id": "e4",
           "titulo": "E4 · A planta do cupom",
           "min": "10 min",
-          "texto": "Entre no modo plano (<code>Shift+Tab</code> ou <code>/plan</code>) e use o cartão <b>Planta</b> para o cupom de desconto, citando <code>app/</code> e <code>api/</code>.",
+          "texto": "Entre no modo plano, em que o Claude só lê e propõe, sem editar (<code>Shift+Tab</code> ou <code>/plan</code>) e use o cartão <b>Planta</b> para o cupom de desconto, citando <code>app/</code> e <code>api/</code>.",
           "pronto": "o Claude devolve um plano com os arquivos que mudariam, sem editar nada."
         }
       ]

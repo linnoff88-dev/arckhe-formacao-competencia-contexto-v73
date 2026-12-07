@@ -303,7 +303,7 @@
           "id": "e2",
           "titulo": "E2 · Os suspeitos do seu CLAUDE.md",
           "min": "10 min",
-          "texto": "Rode <code>python3 ~/formacao-competencia-contexto-kit/ferramentas/conferir_claudemd.py CLAUDE.md</code> na raiz do seu projeto. Depois use o prompt da dieta e aprove a tabela.",
+          "texto": "Rode <code>python3 ~/formacao-competencia-contexto-kit/ferramentas/conferir_claudemd.py CLAUDE.md</code> na raiz do seu projeto. Depois use o prompt da dieta e aprove a tabela. Anote no MEDICOES.md três linhas que você cortou, cada uma com o motivo.",
           "pronto": "o conferir sai sem segredo e com o arquivo abaixo de 200 linhas, e o MEDICOES.md lista três linhas que você cortou, com o motivo."
         },
         {
