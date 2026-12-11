@@ -570,7 +570,7 @@ def topo(curso, aulas, ui, prefixo, atual=""):
             f'<button type="button" class="menu-btn" aria-expanded="false" aria-controls="lado">{ic("menu")}<span class="sr">{ui["aulas"]}</span></button>'
             f'<a class="marca" href="{prefixo}index.html">{ic(curso["icone"])}<span>{curso["nome"]}</span></a>'
             f'<span class="sep">|</span><a class="club" href="https://linnoff88-dev.github.io/arckhe-formacao-competencia-contexto-v73" target="_blank" rel="noopener">ARCKHÉ AI</a>'
-            f'<span class="tr">-</span><a class="pro" href="https://arckhe.pro" target="_blank" rel="noopener">PRO</a></div>'
+            f'</div>'
             f'<nav class="dir" aria-label="{attr(ui["aulas"])}">{links}{idiomas}{sol_lua}{aa}</nav></header>')
 
 
