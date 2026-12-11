@@ -6,12 +6,12 @@
 #
 # Bancada = um HOME temporário (mktemp) com um ~/formacao-competencia-contexto-kit clonado de novo a cada bloco
 # (o a1a é o próprio clone). Nenhum bloco chama modelo nem lê o ~/.claude de verdade.
-# KIT_LOCAL=<pasta> faz o `git clone https://github.com/inematds/formacao-competencia-contexto-kit` vir dessa pasta
+# KIT_LOCAL=<pasta> faz o `git clone https://github.com/linnoff88-dev/formacao-competencia-contexto-kit` vir dessa pasta
 # (antes do push); sem ela, clona do GitHub.
 # A linha "Ran N tests in X.XXXs" do unittest muda de tempo a cada execução: é a única parte variável.
 set -uo pipefail
 C=$(cd "$(dirname "$0")" && pwd)
-REPO=https://github.com/inematds/formacao-competencia-contexto-kit
+REPO=https://github.com/linnoff88-dev/formacao-competencia-contexto-kit
 alvos=("$@"); [ ${#alvos[@]} -eq 0 ] && alvos=($(cd "$C/blocos" && ls *.sh | sed 's/\.sh$//'))
 SEM_CAPTURA="a1c-seu-projeto"   # roda no projeto do aluno: não tem saída de referência
 git_env=(); [ -n "${KIT_LOCAL:-}" ] && git_env=(GIT_CONFIG_COUNT=1 "GIT_CONFIG_KEY_0=url.$KIT_LOCAL.insteadOf" "GIT_CONFIG_VALUE_0=$REPO")

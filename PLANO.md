@@ -1,6 +1,6 @@
 # PLANO — Contexto: o que o agente lê (Formação Competência com Agentes · curso 2 de 15)
 
-- Formato: INEMA Learning v7.3 (skill `formato-curso-v73`), 7 aulas, kit em repo próprio `~/projetos/formacao-competencia-contexto-kit` (tags `aula1`…`aula7`).
+- Formato: ARCKHÉ AI Learning v7.3 (skill `formato-curso-v73`), 7 aulas, kit em repo próprio `~/projetos/formacao-competencia-contexto-kit` (tags `aula1`…`aula7`).
 - Público: quem já usa o Claude Code e quer respostas melhores e sessões mais baratas.
 - Promessa: medir o que o agente lê, cortar o que sobra, pôr cada regra no lugar certo, delegar a leitura pesada e ter uma memória mínima que entra sozinha.
 - Status: **local, nada publicado** (sem remote, sem Pages, sem portal). Data: 07/12/2026.

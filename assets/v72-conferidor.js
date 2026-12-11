@@ -1,4 +1,4 @@
-/* INEMA Learning 7.13.16 — conferidor: o aluno cola (ou carrega) o arquivo que escreveu e a página confere.
+/* ARCKHÉ AI Learning 7.13.16 — conferidor: o aluno cola (ou carrega) o arquivo que escreveu e a página confere.
    Mesmas regras e mensagens do conferir.py (opção de terminal). Regras: campos, planos, cada_plano, duracao, termos;
    7.12.15: video {min, max, proporcao?, largura_min?} — lê duração e tamanho do arquivo escolhido (loadedmetadata).
    Tudo no navegador: nada é enviado. Rascunho guardado em localStorage "<data-curso>:conf:<id>:txt"; a última

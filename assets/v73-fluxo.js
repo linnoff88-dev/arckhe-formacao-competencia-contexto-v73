@@ -1,4 +1,4 @@
-/* INEMA Learning v7.3 — fluxo: nós numa grade + setas desenhadas entre eles (com desvios e voltas),
+/* ARCKHÉ AI Learning v7.3 — fluxo: nós numa grade + setas desenhadas entre eles (com desvios e voltas),
    passo a passo opcional e detalhe ao clicar. Usado pela seção "fluxo" e pelo mapa das peças. */
 (function () {
   "use strict";

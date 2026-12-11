@@ -1,25 +1,25 @@
 {
   "id": "formacao-competencia-contexto-v73",
   "lang": "pt-BR",
-  "url": "https://inematds.github.io/formacao-competencia-contexto-v73/",
+  "url": "https://linnoff88-dev.github.io/arckhe-formacao-competencia-contexto-v73/",
   "nome": "Contexto: o que o agente lê",
   "sub": "Formação Competência com Agentes · curso 2 de 15",
   "icone": "camadas",
   "volta": {
-    "t": "INEMA.CLUB · todos os cursos",
-    "href": "https://inema.club/"
+    "t": "ARCKHÉ AI · todos os cursos",
+    "href": "https://arckhe/"
   },
   "lado_card": {
     "rot": "Kit do curso",
     "t": "Kit Contexto Enxuto",
     "texto": "Uma loja de exemplo com o CLAUDE.md inchado e as ferramentas para medir e enxugar. Uma tag por aula (aula1 … aula7).",
     "link": "Abrir o kit no GitHub",
-    "href": "https://github.com/inematds/formacao-competencia-contexto-kit"
+    "href": "https://github.com/linnoff88-dev/formacao-competencia-contexto-kit"
   },
-  "rodape": "INEMA.CLUB · conteúdo aberto e gratuito · formato INEMA Learning v7.3 · <a href=\"https://inema.club/\">inema.club</a> · <a href=\"https://github.com/inematds/formacao-competencia-contexto-kit\">kit do curso</a><!-- inema-backlink:v1 --><p style=\"display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85\"><a href=\"https://www.inema.club/cursos/396-formacao-competencia-com-agentes-2-contexto-o-que-o-agente-le-v7-3/\" style=\"color:inherit;text-decoration:underline\">Ficha completa deste curso no INEMA.CLUB</a> · <a href=\"https://www.inema.club/aprender-inteligencia-artificial/\" style=\"color:inherit;text-decoration:underline\">Guia: como aprender inteligência artificial</a></p><!-- /inema-backlink:v1 -->",
+  "rodape": "ARCKHÉ AI · conteúdo aberto e gratuito · formato ARCKHÉ AI Learning v7.3 · <a href=\"https://arckhe/\">arckhe</a> · <a href=\"https://github.com/linnoff88-dev/formacao-competencia-contexto-kit\">kit do curso</a><!-- arckhe-backlink:v1 --><p style=\"display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85\"><a href=\"https://linnoff88-dev.github.io/arckhe-formacao-competencia-contexto-v73/cursos/396-formacao-competencia-com-agentes-2-contexto-o-que-o-agente-le-v7-3/\" style=\"color:inherit;text-decoration:underline\">Ficha completa deste curso no ARCKHÉ AI</a> · <a href=\"https://linnoff88-dev.github.io/arckhe-formacao-competencia-contexto-v73/aprender-inteligencia-artificial/\" style=\"color:inherit;text-decoration:underline\">Guia: como aprender inteligência artificial</a></p><!-- /arckhe-backlink:v1 -->",
   "videos": {},
   "kit": {
-    "repo": "https://github.com/inematds/formacao-competencia-contexto-kit",
+    "repo": "https://github.com/linnoff88-dev/formacao-competencia-contexto-kit",
     "local": "~/projetos/formacao-competencia-contexto-kit"
   },
   "inicio": {
@@ -29,7 +29,7 @@
     "cta": "Começar pela aula 1",
     "cta2": {
       "t": "Ver o kit no GitHub",
-      "href": "https://github.com/inematds/formacao-competencia-contexto-kit"
+      "href": "https://github.com/linnoff88-dev/formacao-competencia-contexto-kit"
     },
     "capa_alt": "Contexto: o que o agente lê. Uma mulher de blazer coral escolhe poucos cartões na mão, com uma montanha de papéis desfocada atrás.",
     "numeros": [

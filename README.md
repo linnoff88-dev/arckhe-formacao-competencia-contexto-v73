@@ -1,6 +1,9 @@
 # Contexto: o que o agente lê
 
-Formação Competência com Agentes · curso 2 de 15 · INEMA Learning v7.3 · conteúdo aberto e gratuito do INEMA.CLUB.
+![ARCKHÉ AI](capa/capa.png)
+
+
+Formação Competência com Agentes · curso 2 de 15 · ARCKHÉ AI Learning v7.3 · conteúdo aberto e gratuito do ARCKHÉ AI.
 
 Sete aulas para quem já usa o Claude Code: medir o que entra na janela, cortar o CLAUDE.md com o teste da linha, pôr regras por caminho e por pasta, trancar o `.env`, separar sessões e garimpar conversas antigas, delegar a subagentes, entrar num projeto grande com inventário e escopo, e ligar uma memória mínima por hook.
 
@@ -19,8 +22,8 @@ Sete aulas para quem já usa o Claude Code: medir o que entra na janela, cortar 
 8. 🤖 Revisor independente (agente novo, quem escreveu não revisa).
 9. 🧠 Publicar (repo + Pages + kit) só depois da aprovação do Nei.
 
-## Mais no INEMA.CLUB
+## Mais no ARCKHÉ AI
 
-- [Ficha deste curso](https://www.inema.club/cursos/396-formacao-competencia-com-agentes-2-contexto-o-que-o-agente-le-v7-3/)
-- [Guia: como aprender inteligência artificial](https://www.inema.club/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://www.inema.club/cursos/)
+- [Ficha deste curso](https://linnoff88-dev.github.io/arckhe-formacao-competencia-contexto-v73/cursos/396-formacao-competencia-com-agentes-2-contexto-o-que-o-agente-le-v7-3/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-formacao-competencia-contexto-v73/aprender-inteligencia-artificial/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-formacao-competencia-contexto-v73/cursos/)

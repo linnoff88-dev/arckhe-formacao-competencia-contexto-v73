@@ -1,4 +1,4 @@
-/* INEMA Learning v7.3 — fluxo (seção "fluxo" e mapa das peças) */
+/* ARCKHÉ AI Learning v7.3 — fluxo (seção "fluxo" e mapa das peças) */
 .fx{position:relative}
 .fx-palco{position:relative;padding:6px 34px}
 .fx-grade{position:relative;z-index:1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:auto;

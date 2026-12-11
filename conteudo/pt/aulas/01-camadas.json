@@ -261,7 +261,7 @@
         {
           "rot": "Terminal · baixar o kit e medir",
           "icone": "terminal",
-          "conteudo": "git clone -q https://github.com/inematds/formacao-competencia-contexto-kit ~/formacao-competencia-contexto-kit\ncd ~/formacao-competencia-contexto-kit && git checkout -q aula1\npython3 ferramentas/medir.py loja"
+          "conteudo": "git clone -q https://github.com/linnoff88-dev/formacao-competencia-contexto-kit ~/formacao-competencia-contexto-kit\ncd ~/formacao-competencia-contexto-kit && git checkout -q aula1\npython3 ferramentas/medir.py loja"
         }
       ],
       "saida": {
